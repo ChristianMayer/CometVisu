@@ -1521,3 +1521,9 @@ header.cv-screensaver-control-bar > .cv-screensaver-start {
 .widget.image .actor img.cv-image-hidden {
   display: none;
 }
+
+/* special class to be able to temporarily disable any transition effects */
+.notransition * {
+  -webkit-transition: none !important;
+  transition: none !important;
+}
