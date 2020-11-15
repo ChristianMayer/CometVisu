@@ -89,6 +89,11 @@
             "cv.plugins.diagram2.*"
           ]
         },
+        "plugin-controllerinput": {
+          "include": [
+            "cv.plugins.ControllerInput"
+          ]
+        },
         "plugin-clock": {
           "include": [
             "cv.plugins.Clock"
