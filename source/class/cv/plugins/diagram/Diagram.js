@@ -166,7 +166,7 @@ qx.Class.define('cv.plugins.diagram.Diagram', {
       return (
         '<div class="actor clickable" style="height: 100%; min-height: 40px;"><div class="' +
         classStr +
-        '" style="' +
+        ' diagram" style="' +
         styleStr +
         '">loading...</div></div>'
       );
