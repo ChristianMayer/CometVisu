@@ -606,9 +606,19 @@ qx.Class.define('cv.plugins.diagram.AbstractDiagram', {
       init: false
     },
 
+    showGrid: {
+      check: 'Boolean',
+      init: true
+    },
+
     gridcolor: {
       check: 'String',
       init: '#81664B'
+    },
+
+    backgroundColor: {
+      check: 'String',
+      init: '#000000'
     },
 
     previewlabels: {
@@ -831,9 +841,8 @@ qx.Class.define('cv.plugins.diagram.AbstractDiagram', {
           backgroundColor: legendBackground,
           position: this.getLegendposition()
         },
-
         grid: {
-          show: true,
+          show: this.getShowGrid(),
           aboveData: false,
           color: gridcolor,
           backgroundColor: backgroundColor,
