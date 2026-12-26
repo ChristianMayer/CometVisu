@@ -163,6 +163,8 @@ artefacts
 colorchooser
 nanometers
 designtoggle
+themetoggle
+systemtrigger
 src
 px
 widthfit
@@ -424,3 +426,12 @@ steelseries
 stylable
 webfont
 owm
+DDTHH
+macOS
+Wakabayashi
+subfolders
+WebP
+embeddable
+MyScreenSaver
+Screensavers
+HH

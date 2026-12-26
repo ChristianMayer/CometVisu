@@ -46,12 +46,19 @@ The following settings are relevant in the second line:
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
 | ``password="secret"``      | Deprecated, only for openHAB: password                                                                       |                                                                                         | NO         |
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
-| ``lib_version="9"``        | Version of the CometVisu-library. This value is only required for the upgrade script.                        | The CometVisu version 0.12.0 uses the value ``9``                                       | YES        |
+| ``lib_version="10"``       | Version of the CometVisu-library. This value is only required for the upgrade script.                        | The CometVisu version 1.1.0 uses the value ``10``                                       | YES        |
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
+
+The meta section also contains the configuration for
+:ref:`screen savers <xml-format_screensaver>` and
+:ref:`burn-in protection <xml-format_burn-in>`.
 
 Next in the visu_config.xml within the meta tag are all definitions for
 plugins, mappings, stylings, icons and the status bar. The correct
 order must be adhered to!
+
+The meta tag can also contain :doc:`systemtrigger <systemtrigger>` elements
+that switch the design, the light/dark theme or the page by a bus message.
 
 The following is an overview of the options in the meta-tag.
 
@@ -428,3 +435,25 @@ following entry has to be inserted at the end of the file:
     </pages>
 
 This completes the visu_config.xml and can be transferred to the server.
+
+Date and time in the top bar
+----------------------------
+
+The optional ``nav_datetime`` attribute on the ``<pages>`` element shows a live
+date and/or time in the top bar next to the breadcrumb navigation. Its value is
+a strftime pattern, so the displayed content and the format are fully controlled
+by the configuration:
+
+.. code-block:: xml
+
+    <pages design="pure" nav_datetime="%d.%m.%Y %H:%M:%S">
+
+- ``%H:%M`` - time without seconds
+- ``%H:%M:%S`` - time with seconds
+- ``%d.%m.%Y`` - date only
+- ``%A, %d.%m.%Y %H:%M`` - weekday, date and time
+
+When the attribute is omitted, no date and time is shown. The value updates
+every second when the format contains seconds, otherwise once per minute. The
+format specifiers are the same as those of the :ref:`strftime widget <strftime>`
+.

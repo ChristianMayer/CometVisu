@@ -582,6 +582,12 @@
           <xsd:appinfo>level:expert</xsd:appinfo>
         </xsd:annotation>
       </xsd:attribute>
+      <xsd:attribute name="nav_datetime" type="xsd:string" use="optional">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="en">strftime format for a live date/time shown in the top bar next to the breadcrumb navigation (e.g. "%d.%m.%Y %H:%M:%S" for date and time with seconds, "%H:%M" for time only). Nothing is shown when this attribute is omitted.</xsd:documentation>
+          <xsd:documentation xml:lang="de">strftime-Format für ein laufendes Datum/Uhrzeit in der oberen Leiste neben der Breadcrumb-Navigation (z. B. "%d.%m.%Y %H:%M:%S" für Datum und Uhrzeit mit Sekunden, "%H:%M" nur für die Uhrzeit). Ohne dieses Attribut wird nichts angezeigt.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
       <xsd:attribute name="class" type="xsd:string" use="optional">
         <xsd:annotation>
           <xsd:documentation xml:lang="en">CSS class that will be added to the document body.</xsd:documentation>
@@ -591,6 +597,165 @@
       </xsd:attribute>
     </xsd:complexType>
   </xsd:element>
+
+  <xsd:complexType name="burn-in">
+    <xsd:attribute name="enabled" type="xsd:boolean" use="optional" default="true">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Enable the OLED burn-in protection (pixel shift) for the visu content. This is independent of the screen savers.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Aktiviert den OLED-Einbrennschutz (Pixelverschiebung) für den Visu-Inhalt. Dies ist unabhängig von den Bildschirmschonern.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="interval" type="xsd:decimal" use="optional" default="300">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Seconds between two pixel shifts.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Sekunden zwischen zwei Pixelverschiebungen.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="radius" type="xsd:integer" use="optional" default="4">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Black border width and maximum shift in pixels.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Breite des schwarzen Rands und maximale Verschiebung in Pixeln.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="respect-reduced-motion" type="xsd:boolean" use="optional" default="true">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Disable pixel shifting when the browser reports reduce for prefers-reduced-motion.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Pixelverschiebung abschalten, wenn der Browser für prefers-reduced-motion den Wert reduce meldet.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="target" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">CSS selector of the element to shift (default "body", the whole visu viewport).</xsd:documentation>
+        <xsd:documentation xml:lang="de">CSS-Selektor des zu verschiebenden Elements (Standard "body", der gesamte sichtbare Visu-Bereich).</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="whitelist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated client ID patterns (with * and ?) that get burn-in protection. When set, unknown client IDs do not.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Client-ID-Muster (mit * und ?), die Einbrennschutz erhalten. Wenn gesetzt, erhalten unbekannte Client-IDs keinen.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="blacklist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated client ID patterns that never get burn-in protection, regardless of the whitelist.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Client-ID-Muster, die nie Einbrennschutz erhalten, unabhängig von der Whitelist.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
+
+  <xsd:simpleType name="timeWindowSpec">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="([0-9]{2}:[0-9]{2}|[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2})"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="screensaver">
+    <xsd:sequence>
+      <xsd:element name="address" minOccurs="0" maxOccurs="unbounded">
+        <xsd:complexType>
+          <xsd:simpleContent>
+            <xsd:extension base="address">
+              <xsd:attribute name="backend" type="xsd:string" use="optional"/>
+            </xsd:extension>
+          </xsd:simpleContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="name" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Screen saver to use: black, clock, fireworks, scary, slideshow, snowfall or video. Defaults to clock. Custom screen savers can register additional names.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Zu verwendender Bildschirmschoner: black, clock, fireworks, scary, slideshow, snowfall oder video. Standard ist clock. Eigene Bildschirmschoner können weitere Namen anmelden.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="priority" type="xsd:integer" use="optional" default="0">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Priority of this screen saver. When several entries match, the lowest priority value is shown.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Priorität dieses Bildschirmschoners. Wenn mehrere Einträge zutreffen, wird der mit der niedrigsten Prioritätszahl angezeigt.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="from" type="timeWindowSpec" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Optional start of the time window ("HH:mm" daily, "MM-DDTHH:mm" yearly or "YYYY-MM-DDTHH:mm"). Together with "to" the entry is only eligible inside this window.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Optionaler Beginn des Zeitfensters ("HH:mm" täglich, "MM-DDTHH:mm" jährlich oder "YYYY-MM-DDTHH:mm"). Zusammen mit "to" ist der Eintrag nur in diesem Fenster gültig.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="to" type="timeWindowSpec" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Optional end of the time window, see "from".</xsd:documentation>
+        <xsd:documentation xml:lang="de">Optionales Ende des Zeitfensters, siehe "from".</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="values" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Optional text for the clock screen saver. Placeholders such as ${outside} show the decoded value of a named address.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Optionaler Text für den Bildschirmschoner clock. Platzhalter wie ${outside} zeigen den dekodierten Wert einer benannten Adresse.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="delay" type="xsd:decimal" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Seconds without input before this screen saver can appear. The default is 45 seconds without a time window and 0 seconds with a time window.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Wartezeit für diesen Bildschirmschoner in Sekunden seit der letzten Eingabe. Ohne Zeitfenster gelten standardmäßig 45 Sekunden, mit Zeitfenster 0 Sekunden.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="darken" type="xsd:decimal" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Darken the whole screen by overlaying black at this percentage (0-100). 0 disables it, 50 shows the screen at half brightness.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Dunkelt die gesamte Anzeige durch eine schwarze Ebene mit diesem Prozentwert (0-100) ab. 0 deaktiviert die Abdunkelung, 50 zeigt die Anzeige mit halber Helligkeit.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="countdown" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Seconds to count down before a time window (from) opens. "true" counts down ten seconds. The screen saver starts when the window opens. Only used for entries with a time window; idle, manual and button activation start immediately.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Sekunden, die vor dem Öffnen eines Zeitfensters (from) heruntergezählt werden. "true" zählt zehn Sekunden herunter. Der Bildschirmschoner startet beim Öffnen des Zeitfensters. Wird nur für Einträge mit Zeitfenster verwendet; Wartezeit, manueller Start und Start über die Schaltfläche starten sofort.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="button" type="xsd:boolean" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Show a start button in the top bar when this screen saver is eligible.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Startknopf in der oberen Leiste anzeigen, wenn dieser Bildschirmschoner verfügbar ist.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="message" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Text shown by screen savers that support a message, such as a greeting for fireworks.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Text für Bildschirmschoner, die eine Nachricht anzeigen können, etwa ein Gruß zum Feuerwerk.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="options" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Screen saver specific options as semicolon separated key=value pairs, e.g. interval for the slideshow or url for video.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Bildschirmschoner-spezifische Optionen als semikolon-getrennte key=value-Paare, z. B. interval für die Diashow oder url für Video.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="whitelist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated client ID patterns (with * and ?) on which this screen saver entry is used. When set, unknown client IDs are excluded.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Client-ID-Muster (mit * und ?), auf denen dieser Bildschirmschoner-Eintrag verwendet wird. Wenn gesetzt, sind unbekannte Client-IDs ausgeschlossen.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="blacklist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated client ID patterns that never use this screen saver entry, regardless of the whitelist.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Client-ID-Muster, die diesen Bildschirmschoner-Eintrag nie verwenden, unabhängig von der Whitelist.</xsd:documentation>
+        <xsd:appinfo>level:expert</xsd:appinfo>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
 
   <xsd:complexType name="meta">
     <xsd:choice minOccurs="0" maxOccurs="unbounded">
@@ -602,6 +767,9 @@
       <xsd:element name="notifications" type="notifications" />
       <xsd:element name="files" type="files" />
       <xsd:element name="templates" type="templates" />
+      <xsd:element name="screensaver" type="screensaver" minOccurs="0" maxOccurs="unbounded"/>
+      <xsd:element name="burn-in" type="burn-in" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="systemtrigger" type="systemtrigger" />
     </xsd:choice>
   </xsd:complexType>
 
@@ -931,27 +1099,6 @@
     </xsd:attribute>
     <xsd:attribute ref="flavour" use="optional" />
     <xsd:attribute ref="align" use="optional" />
-    <xsd:attribute name="ga" type="addr" use="optional">
-      <xsd:annotation>
-        <xsd:appinfo>level:expert</xsd:appinfo>
-        <xsd:documentation xml:lang="en">Address to switch to this page by sending a bus message.</xsd:documentation>
-        <xsd:documentation xml:lang="de">Adresse um über den Bus auf diese Seite zu wechseln.</xsd:documentation>
-      </xsd:annotation>
-    </xsd:attribute>
-    <xsd:attribute ref="transform" use="optional">
-      <xsd:annotation>
-        <xsd:appinfo>level:expert</xsd:appinfo>
-        <xsd:documentation xml:lang="en">Transformation of the bus system value to be shown.</xsd:documentation>
-        <xsd:documentation xml:lang="de">Umwandlung des Bus-System Wertes um angezeigt werden zu können.</xsd:documentation>
-      </xsd:annotation>
-    </xsd:attribute>
-    <xsd:attribute name="clients" type="xsd:string" use="optional">
-      <xsd:annotation>
-        <xsd:appinfo>level:expert</xsd:appinfo>
-        <xsd:documentation xml:lang="en">Filter with all clientIDs where this GA applies. Comma separated list.</xsd:documentation>
-        <xsd:documentation xml:lang="de">Filter mit allen ClientIDs für die die GA gültig ist. Komma separierte Liste.</xsd:documentation>
-      </xsd:annotation>
-    </xsd:attribute>
     <xsd:attribute name="visible" type="xsd:boolean">
       <xsd:annotation>
         <xsd:documentation xml:lang="en">Displays a widget with the page name being a link to the page</xsd:documentation>
@@ -1321,6 +1468,47 @@
       <xsd:element name="layout" type="layout" minOccurs="0" maxOccurs="1"/>
       <xsd:element name="label" type="label" minOccurs="0" maxOccurs="1"/>
     </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="systemtrigger">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="en">Invisible element inside the meta section that connects a backend address to a system target (design, theme or page). It is not displayed and not part of a page.</xsd:documentation>
+      <xsd:documentation xml:lang="de">Unsichtbares Element im meta-Bereich, das eine Backend-Adresse mit einem System-Ziel (Design, Theme oder Seite) verbindet. Es wird nicht angezeigt und gehört zu keiner Seite.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="layout" type="layout" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="address" type="address" minOccurs="1" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute name="target" type="xsd:string" use="optional" default="design">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">System target to control: "design", "theme" or "page". Defaults to "design".</xsd:documentation>
+        <xsd:documentation xml:lang="de">Zu steuerndes System-Ziel: "design", "theme" oder "page". Standard ist "design".</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="select" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated list of names. Numeric address values are used as index into this list, and names are sent back as their index.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Liste von Namen. Numerische Adresswerte werden als Index in diese Liste verwendet, Namen werden als ihr Index zurückgesendet.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="whitelist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated list of client ID patterns. When set, the widget only acts on matching clients. "*" matches any characters, "?" one character.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Liste von Client-ID-Mustern. Wenn gesetzt, reagiert das Widget nur auf passende Clients. "*" steht für beliebig viele Zeichen, "?" für ein Zeichen.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="blacklist" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Comma separated list of client ID patterns that never act, regardless of the whitelist.</xsd:documentation>
+        <xsd:documentation xml:lang="de">Komma-getrennte Liste von Client-ID-Mustern, die nie reagieren - unabhängig von der Whitelist.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="value" type="xsd:string" use="optional">
+      <xsd:annotation>
+        <xsd:documentation xml:lang="en">Only act when the decoded address value equals this value (true/false are treated as 1/0).</xsd:documentation>
+        <xsd:documentation xml:lang="de">Nur reagieren, wenn der dekodierte Adresswert diesem Wert entspricht (true/false werden als 1/0 behandelt).</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
   </xsd:complexType>
 
   <xsd:complexType name="label" mixed="true">

@@ -359,6 +359,7 @@ qx.Class.define('cv.TemplateEngine', {
         }
       }
       settings.structure = structure;
+
       // design by url
       // design by config file
       if (!cv.Config.clientDesign && !settings.clientDesign) {
@@ -374,6 +375,9 @@ qx.Class.define('cv.TemplateEngine', {
       settings.stylesToLoad = [];
       const design = cv.Config.getDesign();
       if (design) {
+        // Expose the design name separately from the light/dark mode that is
+        // stored in the "data-theme" attribute.
+        document.documentElement.setAttribute('data-design', design);
         let baseUri = cv.Config.getDesignPath(design);
         settings.stylesToLoad.push(baseUri + '/basic.css');
         settings.stylesToLoad.push({

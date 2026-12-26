@@ -63,8 +63,12 @@ durch Anhängen von check_config.php an den URL erzwingen.
 
     hidden-config
     url-params
+    systemtrigger
 
 Genaue Beschreibungen zu den verfügbaren URL-Parameter sind unter :doc:`URL-Parameter <url-params>` zu finden.
+
+Das Umschalten von Design, Hell/Dunkel-Modus oder Seite per Bus-Botschaft ist
+in :doc:`systemtrigger <systemtrigger>` beschrieben.
 
 .. _visu-config-details:
 
@@ -126,12 +130,15 @@ Tags umschlossen aufgenommen werden:
 -  :ref:`Stylings <xml-format_stylings>`
 -  :ref:`Icons <xml-format_icons>`
 -  :ref:`Statusbar <xml-format_statusbar>`
+-  :ref:`Bildschirmschoner <xml-format_screensaver>` und
+   :ref:`Einbrennschutz <xml-format_burn-in>`
 -  :ref:`Aufbau der Visu-Seiten <xml-format_pages>`
 
 .. toctree::
     :hidden:
 
     xml-format
+    screensavers
 
 
 Navigationselemente in der Pure-Struktur

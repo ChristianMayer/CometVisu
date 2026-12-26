@@ -54,13 +54,20 @@ In der zweiten Zeile sind folgende Einstellungen relevant:
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
 | ``password="secret"``      | Veraltet, nur für openHAB: Passwort                                                                          |                                                                                         | NEIN       |
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
-| ``lib_version="9"``        | Version der CometVisu-library. Dieser Wert ist nur für die korrekte Funktion des Upgrade-Scripts notwendig.  | In der CometVisu Version 0.12.0 muss der Wert ``9`` sein                                | JA         |
+| ``lib_version="10"``       | Version der CometVisu-library. Dieser Wert ist nur für die korrekte Funktion des Upgrade-Scripts notwendig.  | In der CometVisu Version 1.1.0 muss der Wert ``10`` sein                                | JA         |
 +----------------------------+--------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+------------+
+
+Im Meta-Bereich werden auch :ref:`Bildschirmschoner <xml-format_screensaver>`
+und :ref:`Einbrennschutz <xml-format_burn-in>` konfiguriert.
 
 
 Als nächstes kommen in der visu_config.xml innerhalb des meta-tags alle Definitionen für
 Plugins, Mappings, Stylings, Icons und die Statusleiste. Die richtige Reihenfolge ist dabei
 einzuhalten!
+
+Das meta-tag kann außerdem :doc:`systemtrigger <systemtrigger>`-Elemente
+enthalten, die Design, Hell/Dunkel-Modus oder Seite per Bus-Botschaft
+umschalten.
 
 
 Nachstehend wird werden der Reihe nach ein Überblick über die Optionen im meta-tag gegeben.
@@ -436,3 +443,25 @@ werden:
 
 Damit ist die visu_config.xml vollständig und kann auf den Server
 übertragen werden.
+
+Datum und Uhrzeit in der oberen Leiste
+--------------------------------------
+
+Das optionale Attribut ``nav_datetime`` am ``<pages>``-Element zeigt ein
+laufendes Datum und/oder eine Uhrzeit in der oberen Leiste neben der
+Breadcrumb-Navigation an. Der Wert ist ein strftime-Muster, sodass Inhalt und
+Format vollständig über die Konfiguration gesteuert werden:
+
+.. code-block:: xml
+
+    <pages design="pure" nav_datetime="%d.%m.%Y %H:%M:%S">
+
+- ``%H:%M`` - Uhrzeit ohne Sekunden
+- ``%H:%M:%S`` - Uhrzeit mit Sekunden
+- ``%d.%m.%Y`` - nur das Datum
+- ``%A, %d.%m.%Y %H:%M`` - Wochentag, Datum und Uhrzeit
+
+Ohne dieses Attribut wird kein Datum und keine Uhrzeit angezeigt. Der Wert wird
+jede Sekunde aktualisiert, wenn das Format Sekunden enthält, sonst einmal pro
+Minute. Die Formatangaben entsprechen denen des :ref:`strftime-Widgets
+<strftime>`.
