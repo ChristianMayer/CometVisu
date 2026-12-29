@@ -238,7 +238,16 @@ qx.Class.define('cv.ui.manager.Main', {
         // needs a writeable file
         return false;
       }
-      let actions = ['close', 'quit', 'show-visu', 'about'];
+      let actions = [
+        'close',
+        'quit',
+        'show-visu',
+        'about',
+        'ai-assistant',
+        'ai-settings',
+        'ai-new-config',
+        'ai-chat-config'
+      ];
       const currentFolder = this.getCurrentFolder();
       if (currentFolder && currentFolder.isWriteable()) {
         actions.push('new-file');
@@ -362,6 +371,56 @@ qx.Class.define('cv.ui.manager.Main', {
         case 'about':
           this._showAbout();
           break;
+
+        case 'ai-assistant': {
+          const panel = cv.ui.manager.ai.Panel.getInstance();
+          if (!panel.isVisible()) {
+            panel.open();
+            panel.center();
+          }
+          break;
+        }
+
+        case 'ai-settings': {
+          const dialog = new cv.ui.manager.ai.Settings();
+          dialog.addListener('saved', () => {
+            const panel = cv.ui.manager.ai.Panel.getInstance();
+            if (panel.isVisible() && panel._refreshStatus) {
+              panel._refreshStatus(false);
+            }
+          });
+          dialog.addListener('close', () => dialog.destroy());
+          dialog.open();
+          break;
+        }
+
+        case 'ai-new-config': {
+          const panel = cv.ui.manager.ai.Panel.getInstance();
+          panel.startNewSession();
+          if (!panel.isVisible()) {
+            panel.open();
+            panel.center();
+          }
+          panel._refreshStatus(true);
+          break;
+        }
+
+        case 'ai-chat-config': {
+          const file = data && data.file ? data.file : data;
+          if (file) {
+            this.openFile(file, false);
+          }
+          const assistant = cv.ui.manager.ai.Assistant.getInstance();
+          assistant.reset();
+          assistant.setMode('chat');
+          const panel = cv.ui.manager.ai.Panel.getInstance();
+          if (!panel.isVisible()) {
+            panel.open();
+            panel.center();
+          }
+          panel._refreshStatus(true);
+          break;
+        }
 
         default:
           this.warn(actionName + ' handling is not implemented yet!');
@@ -576,6 +635,14 @@ qx.Class.define('cv.ui.manager.Main', {
 
     _selectFile(openFile) {
       this._openFilesController.getTarget().setModelSelection([openFile]);
+    },
+
+    /**
+     * @return {cv.ui.manager.model.OpenFile|null} the file that is currently shown in the manager
+     */
+    getActiveOpenFile() {
+      const selection = this._openFilesController ? this._openFilesController.getSelection() : null;
+      return selection && selection.length > 0 ? selection.getItem(0) : null;
     },
 
     __getConfigFilename(configSuffix) {

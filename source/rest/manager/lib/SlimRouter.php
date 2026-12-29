@@ -780,6 +780,158 @@ class SlimRouter
             ],
             'authMethods' => [],
         ],
+        [
+            'httpMethod' => 'GET',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/status',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'getAiStatus',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
+        [
+            'httpMethod' => 'POST',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/models',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'getAiModels',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+                '400' => [
+                    'jsonSchema' => '{
+  "description" : "Invalid configuration"
+}',
+                ],
+                '502' => [
+                    'jsonSchema' => '{
+  "description" : "Upstream error"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
+        [
+            'httpMethod' => 'POST',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/probe',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'probeAiModel',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+                '400' => [
+                    'jsonSchema' => '{
+  "description" : "Invalid configuration"
+}',
+                ],
+                '502' => [
+                    'jsonSchema' => '{
+  "description" : "Upstream error"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
+        [
+            'httpMethod' => 'PUT',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/settings',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'saveAiSettings',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+                '400' => [
+                    'jsonSchema' => '{
+  "description" : "Invalid configuration"
+}',
+                ],
+                '403' => [
+                    'jsonSchema' => '{
+  "description" : "Not allowed"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
+        [
+            'httpMethod' => 'POST',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/chat',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'chatWithAi',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+                '400' => [
+                    'jsonSchema' => '{
+  "description" : "Invalid request"
+}',
+                ],
+                '403' => [
+                    'jsonSchema' => '{
+  "description" : "AI assistant is disabled"
+}',
+                ],
+                '502' => [
+                    'jsonSchema' => '{
+  "description" : "Upstream error"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
+        [
+            'httpMethod' => 'POST',
+            'basePathWithoutHost' => '',
+            'path' => '/ai/import',
+            'apiPackage' => 'OpenAPIServer\Api',
+            'classname' => 'AbstractAiApi',
+            'userClassname' => 'AiApi',
+            'operationId' => 'importInventory',
+            'responses' => [
+                '200' => [
+                    'jsonSchema' => '{
+  "description" : "successful operation"
+}',
+                ],
+                '400' => [
+                    'jsonSchema' => '{
+  "description" : "Unsupported or invalid input"
+}',
+                ],
+            ],
+            'authMethods' => [],
+        ],
     ];
 
     /**

@@ -1,0 +1,183 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_config",
+        "description": "Return the XML of the currently open configuration, or an empty string if none is open.",
+        "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_selection",
+        "description": "Return the XML and path of the element currently selected in the editor.",
+        "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_page_tree",
+        "description": "Return a compact summary of the pages, groups and widgets of the open configuration.",
+        "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "describe_widget",
+        "description": "Return the schema documentation, allowed attributes, address slots and value types of a widget.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "description": "Widget or element name, e.g. cv-switch or switch." }
+          },
+          "required": ["name"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_schema",
+        "description": "Search the configuration schema for widgets or attributes matching a query.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" }
+          },
+          "required": ["query"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_templates",
+        "description": "Return the names and labels of the visual editor templates that can be added.",
+        "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_template",
+        "description": "Return the XML template definition for a template name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" }
+          },
+          "required": ["name"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_addresses",
+        "description": "Return the addresses/Items known to the configured backend, optionally filtered by a query.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_inventory",
+        "description": "Return the normalized inventory imported from ETS/openHAB/Home Assistant files in this session.",
+        "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "validate_config",
+        "description": "Validate a configuration XML against the schema and slot rules without applying it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "xml": { "type": "string" }
+          },
+          "required": ["xml"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "apply_config",
+        "description": "Replace the whole open configuration with the given XML after validation. Applied as one undo step.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "xml": { "type": "string" },
+            "title": { "type": "string", "description": "Undo step title." }
+          },
+          "required": ["xml"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "apply_element",
+        "description": "Replace the selected or a referenced element with the given XML after validation. Applied as one undo step.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "xml": { "type": "string" },
+            "title": { "type": "string" }
+          },
+          "required": ["xml"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "insert_element",
+        "description": "Insert the given element XML into a container element (default: the selected element or its parent).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "xml": { "type": "string" },
+            "parentId": { "type": "string" },
+            "title": { "type": "string" }
+          },
+          "required": ["xml"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "create_config",
+        "description": "Create a new configuration file from the given XML. Used when no configuration is open yet.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "xml": { "type": "string" },
+            "name": { "type": "string", "description": "Suggested file name without .xml." }
+          },
+          "required": ["xml"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

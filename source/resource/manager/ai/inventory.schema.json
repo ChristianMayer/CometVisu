@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/schema#",
+  "$id": "https://www.cometvisu.org/schemas/ai-inventory.json",
+  "title": "CometVisu AI import inventory",
+  "description": "Normalized home-automation inventory produced by the manager import endpoint from ETS/ KNX, openHAB or Home Assistant exports. All identifiers are stable keys; addresses and identifiers are kept verbatim from the source.",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "description": "Files or sources this inventory was built from.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "enum": ["knxproj", "ets-xml", "ets-csv", "openhab-items", "openhab-json", "homeassistant-json", "homeassistant-yaml", "manual"] },
+          "label": { "type": "string" },
+          "warnings": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["kind"]
+      }
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "order": { "type": "integer" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "floorId": { "type": "string" },
+          "icon": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "deviceCategories": {
+      "type": "array",
+      "description": "Known device categories used as hints for the visualization.",
+      "items": {
+        "type": "string",
+        "enum": ["light", "dimmer", "shutter", "climate", "energy", "contact", "media", "scene", "sensor", "switch"]
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "description": "User-facing label, cleaned of technical prefixes/suffixes." },
+          "roomId": { "type": "string" },
+          "category": { "type": "string" },
+          "notes": { "type": "string" },
+          "capabilityIds": { "type": "array", "items": { "type": "string" } },
+          "backend": { "type": "string" },
+          "sourceRef": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "read": { "$ref": "#/$defs/point" },
+          "write": { "$ref": "#/$defs/point" },
+          "unit": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" },
+          "enum": { "type": "array", "items": { "type": "string" } },
+          "inverted": { "type": "boolean" },
+          "sourceRef": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "description": "Scenes, groups or modes with verified members.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["scene", "group", "mode", "momentary"] },
+          "memberCapabilityIds": { "type": "array", "items": { "type": "string" } },
+          "write": { "$ref": "#/$defs/point" },
+          "sourceRef": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Items that could not be parsed or need user confirmation.",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["sources", "rooms", "devices", "capabilities"],
+  "$defs": {
+    "point": {
+      "type": "object",
+      "description": "A single address/identifier. Absent role means not available for that direction.",
+      "properties": {
+        "address": { "type": "string", "description": "Exact group address or item identifier." },
+        "transform": { "type": "string", "description": "CometVisu transform, e.g. DPT:1.001." },
+        "dpt": { "type": "string" },
+        "unit": { "type": "string" },
+        "direction": { "type": "string", "enum": ["read", "write", "readwrite"] }
+      },
+      "required": ["address"]
+    }
+  }
+}

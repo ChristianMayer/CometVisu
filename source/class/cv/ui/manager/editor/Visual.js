@@ -1652,6 +1652,16 @@ qx.Class.define('cv.ui.manager.editor.Visual', {
      * @return {Promise<Map[]|null>} errors, null if the element cannot be changed anymore. It has been changed
      *   nevertheless if all of them have the key existing.
      */
+    // overridden
+    async applyContentSource(source) {
+      return this.applyElementSource(null, source);
+    },
+
+    // overridden
+    _afterConfigApplied() {
+      this._afterConfigChange();
+    },
+
     async applyElementSource(element, source) {
       if (this._isWholeConfig(element)) {
         return this._applyConfigSource(source);

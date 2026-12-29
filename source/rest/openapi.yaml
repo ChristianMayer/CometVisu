@@ -12,6 +12,8 @@ tags:
     description: Dataproviders for config editor.
   - name: requestproxy
     description: Proxy HTTP requests to avoid CORS errors.
+  - name: ai
+    description: AI assistant gateway and import helpers.
 paths:
   '/fs/check':
     get:
@@ -532,6 +534,202 @@ paths:
           description: Forbidden
         404:
           description: Not found
+  /ai/status:
+    get:
+      tags:
+        - ai
+      summary: Returns whether the AI assistant is enabled and configured
+      operationId: getAiStatus
+      x-exegesis-controller: AiController
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  enabled:
+                    type: boolean
+                  configured:
+                    type: boolean
+                  uri:
+                    type: string
+                  model:
+                    type: string
+                  capabilities:
+                    type: object
+  /ai/models:
+    post:
+      tags:
+        - ai
+      summary: Lists the models available at the given or configured endpoint
+      operationId: getAiModels
+      x-exegesis-controller: AiController
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uri:
+                  type: string
+                key:
+                  type: string
+                selfsigned:
+                  type: boolean
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        400:
+          description: Invalid configuration
+        502:
+          description: Upstream error
+  /ai/probe:
+    post:
+      tags:
+        - ai
+      summary: Probes the capabilities (tools, streaming, vision) of a model
+      operationId: probeAiModel
+      x-exegesis-controller: AiController
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uri:
+                  type: string
+                key:
+                  type: string
+                model:
+                  type: string
+                selfsigned:
+                  type: boolean
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Invalid configuration
+        502:
+          description: Upstream error
+  /ai/settings:
+    put:
+      tags:
+        - ai
+      summary: Validates and stores the AI settings in the hidden configuration
+      operationId: saveAiSettings
+      x-exegesis-controller: AiController
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled:
+                  type: boolean
+                uri:
+                  type: string
+                key:
+                  type: string
+                model:
+                  type: string
+                selfsigned:
+                  type: boolean
+                maxtokens:
+                  type: string
+                temperature:
+                  type: string
+                headers:
+                  type: array
+                  items:
+                    type: string
+                capabilities:
+                  type: object
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Invalid configuration
+        403:
+          description: Not allowed
+  /ai/chat:
+    post:
+      tags:
+        - ai
+      summary: Forwards a chat completion request to the configured endpoint and streams the response
+      operationId: chatWithAi
+      x-exegesis-controller: AiController
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        200:
+          description: successful operation
+          content:
+            text/event-stream:
+              schema:
+                type: string
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Invalid request
+        403:
+          description: AI assistant is disabled
+        502:
+          description: Upstream error
+  /ai/import:
+    post:
+      tags:
+        - ai
+      summary: Parses ETS/KNX, openHAB or Home Assistant exports into a normalized inventory
+      operationId: importInventory
+      x-exegesis-controller: AiController
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                filename:
+                  type: string
+          text/*:
+            schema:
+              type: string
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Unsupported or invalid input
 components:
   parameters:
     url:

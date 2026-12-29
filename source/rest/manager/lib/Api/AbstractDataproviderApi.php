@@ -18,7 +18,6 @@
  * 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA
  */
 
-
 /**
  * CometVisu Manager backend
  * PHP version 7.4
@@ -74,7 +73,7 @@ abstract class AbstractDataproviderApi
 
     /**
      * GET getAddresses
-     * Summary: Returns the list of available addresses.
+     * Summary: Returns available addresses grouped by category.
      * Output-Formats: [application/json]
      *
      * @param ServerRequestInterface $request  Request

@@ -85,6 +85,12 @@ qx.Class.define('cv.ui.manager.MenuBar', {
           enabled: true
         },
 
+        'ai-new-config': {
+          menu: 'file-menu',
+          args: [this.tr('New configuration with AI')],
+          enabled: true
+        },
+
         upload: {
           menu: 'file-menu',
           clazz: com.zenesis.qx.upload.UploadMenuButton,
@@ -223,6 +229,21 @@ qx.Class.define('cv.ui.manager.MenuBar', {
           menu: 'preferences-menu',
           clazz: qx.ui.menu.CheckBox,
           args: [this.tr('Expert mode')],
+          general: true,
+          enabled: true
+        },
+
+        'ai-settings': {
+          menu: 'preferences-menu',
+          args: [this.tr('AI assistant settings')],
+          general: true,
+          enabled: true,
+          separator: 'before'
+        },
+
+        'ai-assistant': {
+          menu: 'preferences-menu',
+          args: [this.tr('AI assistant')],
           general: true,
           enabled: true
         },

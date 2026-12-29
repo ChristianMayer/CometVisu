@@ -366,6 +366,11 @@ describe('opening and creating files in the manager', () => {
 
     expect(main.canHandleAction('new-file')).toBeFalse();
     expect(main.canHandleAction('close')).toBeTrue();
+    // the AI actions are always available
+    expect(main.canHandleAction('ai-assistant')).toBeTrue();
+    expect(main.canHandleAction('ai-settings')).toBeTrue();
+    expect(main.canHandleAction('ai-new-config')).toBeTrue();
+    expect(main.canHandleAction('ai-chat-config')).toBeTrue();
   });
 
   it('should warn about missing permissions on the server', () => {

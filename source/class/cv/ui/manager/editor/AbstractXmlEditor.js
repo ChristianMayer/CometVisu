@@ -426,6 +426,40 @@ qx.Class.define('cv.ui.manager.editor.AbstractXmlEditor', {
       return changes.length > 0;
     },
 
+    /**
+     * Validate and replace the whole configuration with the given XML as one undo step, without any dialogs.
+     * @param source {String} XML of the whole configuration
+     * @param title {String?} title of the undo step
+     * @return {Promise<Map[]|null>} errors, an empty array if it has been applied, or null if the editor changed in
+     *   the meantime
+     */
+    async applyContentSource(source, title) {
+      const root = this._getRootElement();
+      if (!root) {
+        return [{ line: 1, message: this.tr('No configuration is loaded.').toString() }];
+      }
+      if (this._workerWrapper) {
+        const result = await this._workerWrapper.validateXmlConfig(source);
+        if (result !== true) {
+          return Array.isArray(result) ? result : [{ line: 1, message: '' + result }];
+        }
+      }
+      const changed = this._groupChanges(
+        root,
+        () => root.setAttributes({ '#source': source }),
+        title || this.tr('Change the whole configuration')
+      );
+      if (changed) {
+        this._afterConfigApplied();
+      }
+      return [];
+    },
+
+    /**
+     * Called after {@link #applyContentSource} has changed the configuration. Subclasses can refresh their view here.
+     */
+    _afterConfigApplied() {},
+
     undo() {
       const unDos = this.getUnDos();
       if (unDos.length > 0) {

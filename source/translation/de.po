@@ -3743,3 +3743,249 @@ msgstr "Das funktioniert anders als bisher."
 #: cv/ui/manager/dialog/ConversionReport.js
 msgid "and %1 more"
 msgstr "und %1 weitere"
+
+#: cv/ui/manager/ai/Panel.js
+#: cv/ui/manager/ai/Settings.js
+#: cv/ui/manager/MenuBar.js
+msgid "AI assistant"
+msgstr "KI-Assistent"
+
+#: cv/ui/manager/MenuBar.js
+msgid "AI assistant settings"
+msgstr "Einstellungen des KI-Assistenten"
+
+#: cv/ui/manager/editor/Source.js
+msgid "Configure AI assistant"
+msgstr "KI-Assistent konfigurieren"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Checking AI configuration..."
+msgstr "KI-Konfiguration wird geprüft..."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Describe what you want to change or create..."
+msgstr "Beschreiben Sie, was Sie ändern oder erstellen möchten..."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Import file"
+msgstr "Datei importieren"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Send"
+msgstr "Senden"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Model: %1"
+msgstr "Modell: %1"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "The AI assistant is not configured yet."
+msgstr "Der KI-Assistent ist noch nicht konfiguriert."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "(floor plan attached)"
+msgstr "(Grundriss angehängt)"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Image attached: %1"
+msgstr "Bild angehängt: %1"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Importing %1..."
+msgstr "Importiere %1..."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "%1 rooms, %2 devices, %3 capabilities"
+msgstr "%1 Räume, %2 Geräte, %3 Funktionen"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "You"
+msgstr "Sie"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "AI"
+msgstr "KI"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Tool"
+msgstr "Werkzeug"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Error"
+msgstr "Fehler"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "The key is stored in the hidden configuration on the server and is not sent to the browser again."
+msgstr "Der Schlüssel wird in der versteckten Konfiguration auf dem Server gespeichert und nicht wieder an den Browser gesendet."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Enable AI assistant"
+msgstr "KI-Assistent aktivieren"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Endpoint URL"
+msgstr "Endpunkt-URL"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Leave empty to keep the stored key"
+msgstr "Leer lassen, um den gespeicherten Schlüssel zu behalten"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Accept self-signed certificates"
+msgstr "Selbst signierte Zertifikate akzeptieren"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Load models"
+msgstr "Modelle laden"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Model"
+msgstr "Modell"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Please enter the endpoint URL first."
+msgstr "Bitte geben Sie zuerst die Endpunkt-URL ein."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "An endpoint URL and a model are required to enable the assistant."
+msgstr "Zum Aktivieren des Assistenten sind eine Endpunkt-URL und ein Modell erforderlich."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Streaming"
+msgstr "Streaming"
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Vision"
+msgstr "Bilder"
+
+#: cv/ui/manager/ai/Assistant.js
+msgid "The assistant stopped after too many tool calls."
+msgstr "Der Assistent hat nach zu vielen Werkzeugaufrufen angehalten."
+
+#: cv/ui/manager/ai/DocumentAdapter.js
+msgid "Element editing is only available in the visual editor."
+msgstr "Das Bearbeiten von Elementen ist nur im visuellen Editor verfügbar."
+
+#: cv/ui/manager/ai/DocumentAdapter.js
+msgid "No element is selected."
+msgstr "Es ist kein Element ausgewählt."
+
+#: cv/ui/manager/ai/DocumentAdapter.js
+msgid "Element insertion is only available in the visual editor."
+msgstr "Das Einfügen von Elementen ist nur im visuellen Editor verfügbar."
+
+#: cv/ui/manager/ai/DocumentAdapter.js
+msgid "No target element is selected."
+msgstr "Es ist kein Zielelement ausgewählt."
+
+#: cv/ui/manager/ai/DocumentAdapter.js
+msgid "The inserted XML is not well-formed."
+msgstr "Das eingefügte XML ist nicht wohlgeformt."
+
+#: cv/ui/manager/editor/AbstractXmlEditor.js
+msgid "No configuration is loaded."
+msgstr "Es ist keine Konfiguration geladen."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Show help about the AI assistant"
+msgstr "Hilfe zum KI-Assistenten anzeigen"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "The assistant can read and change your open configuration; each change is one undo step."
+msgstr "Der Assistent kann Ihre geöffnete Konfiguration lesen und ändern; jede Änderung ist ein Rückgängig-Schritt."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Write in your language. For example: \"I want a new configuration\" or \"Add a lamp in the living room\"."
+msgstr "Schreiben Sie in Ihrer Sprache. Zum Beispiel: „Ich möchte eine neue Konfiguration“ oder „Füge eine Lampe im Wohnzimmer hinzu“."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "New session"
+msgstr "Neue Sitzung"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Clear the conversation and start a new configuration."
+msgstr "Leert die Unterhaltung und beginnt eine neue Konfiguration."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Import data..."
+msgstr "Daten importieren..."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Import an ETS/KNX export (.knxproj, XML, CSV), openHAB items/JSON or Home Assistant JSON as context for the AI. The files are not saved in your configuration."
+msgstr "Importiert einen ETS/KNX-Export (.knxproj, XML, CSV), openHAB Items/JSON oder Home Assistant JSON als Kontext für die KI. Die Dateien werden nicht in Ihrer Konfiguration gespeichert."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Configure the AI endpoint, API key and model."
+msgstr "Konfiguriert KI-Endpunkt, API-Schlüssel und Modell."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Send the message to the AI."
+msgstr "Sendet die Nachricht an die KI."
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Chat about %1"
+msgstr "Chat über %1"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "Wizard: new configuration"
+msgstr "Assistent: neue Konfiguration"
+
+#: cv/ui/manager/ai/Panel.js
+msgid "The assistant talks to the configured AI endpoint. In wizard mode (no configuration open or after \"New session\") it asks for rooms, tasks and screens and creates a new configuration. With an open configuration it changes it after you ask; every change is one undo step. \"Import data...\" adds ETS/KNX, openHAB or Home Assistant exports as context for the AI only; the files are not saved in your configuration. KNX group addresses from the eibga files in the media folder are available automatically."
+msgstr "Der Assistent kommuniziert mit dem konfigurierten KI-Endpunkt. Im Assistentenmodus (keine Konfiguration geöffnet oder nach „Neue Sitzung“) fragt er nach Räumen, Aufgaben und Bildschirmen und erstellt eine neue Konfiguration. Bei geöffneter Konfiguration ändert er sie nach Ihrer Anweisung; jede Änderung ist ein Rückgängig-Schritt. „Daten importieren…“ ergänzt ETS/KNX-, openHAB- oder Home-Assistant-Exporte ausschließlich als Kontext für die KI; die Dateien werden nicht in Ihrer Konfiguration gespeichert. KNX-Gruppenadressen aus den eibga-Dateien im Medienordner stehen automatisch zur Verfügung."
+
+#: cv/ui/manager/ai/Assistant.js
+msgid "The model returned an empty response."
+msgstr "Das Modell hat eine leere Antwort geliefert."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Enable or disable the AI assistant and the configuration wizard."
+msgstr "Aktiviert oder deaktiviert den KI-Assistenten und den Konfigurations-Assistenten."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Base URL of an OpenAI-compatible API, for example https://api.openai.com/v1 or http://localhost:11434/v1."
+msgstr "Basis-URL einer OpenAI-kompatiblen API, zum Beispiel https://api.openai.com/v1 oder http://localhost:11434/v1."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "The key is stored on the server in the hidden configuration."
+msgstr "Der Schlüssel wird auf dem Server in der versteckten Konfiguration gespeichert."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Accept self-signed TLS certificates for this endpoint."
+msgstr "Akzeptiert selbst signierte TLS-Zertifikate für diesen Endpunkt."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Load the models available at this endpoint. The endpoint URL and a stored or entered key are used."
+msgstr "Lädt die an diesem Endpunkt verfügbaren Modelle. Dabei werden die Endpunkt-URL und ein gespeicherter oder eingegebener Schlüssel verwendet."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "The model used for chat and tool calls."
+msgstr "Das Modell für Chat und Werkzeugaufrufe."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Icons: tools = can use the manager tools, streaming = streamed answers, vision = can read images."
+msgstr "Symbole: Werkzeuge = kann die Manager-Werkzeuge nutzen, Streaming = gestreamte Antworten, Vision = kann Bilder lesen."
+
+#: cv/ui/manager/ai/Settings.js
+msgid "Tools: the model can call the manager tools. Streaming: the model streams its answer. Vision: the model can read floor plan images."
+msgstr "Werkzeuge: Das Modell kann die Manager-Werkzeuge aufrufen. Streaming: Das Modell streamt seine Antwort. Vision: Das Modell kann Grundrissbilder lesen."
+
+#: cv/ui/manager/MenuBar.js
+msgid "New configuration with AI"
+msgstr "Neue Konfiguration mit KI"
+
+#: cv/ui/manager/contextmenu/FileItem.js
+msgid "Chat with AI about this config"
+msgstr "Mit KI über diese Konfiguration chatten"

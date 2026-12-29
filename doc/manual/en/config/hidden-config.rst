@@ -57,7 +57,34 @@ name for entries, which can reduce the configuration effort.
 =================  ====================================================================  =======
 Name               Usage                                                                 Default
 =================  ====================================================================  =======
+ai                 AI assistant and configuration wizard
 fritzbox           :ref:`tr064`
 influx             :ref:`diagram`                                                        X
 proxy.whitelist    :ref:`Image component of the tile-structure <tile-component-image>`
 =================  ====================================================================  =======
+
+AI assistant
+------------
+
+The ``ai`` entry configures the OpenAI-compatible endpoint used by the AI
+assistant and the configuration wizard in the manager. The entry holds these
+keys:
+
+=================  ====================================================================
+Key                Usage
+=================  ====================================================================
+enabled            ``"true"`` enables the assistant, ``"false"`` disables it.
+uri                Base URL of the OpenAI-compatible API endpoint.
+key                API key for the endpoint.
+model              Identifier of the selected model.
+selfsigned         ``"true"`` accepts self-signed TLS certificates.
+maxtokens          Maximum number of tokens to generate.
+temperature        Sampling temperature.
+headers            Additional HTTP headers as an array of strings.
+capabilities       Cached capability probe result for the selected model.
+=================  ====================================================================
+
+The assistant is disabled when the entry is missing or ``enabled`` is not
+``"true"``. The manager asks for these values when the wizard is started for
+the first time and sends them through the server, so the key does not have to
+be entered on every client.

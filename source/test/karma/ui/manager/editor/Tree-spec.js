@@ -1335,4 +1335,34 @@ describe('testing the tree editor', () => {
     expect(search).not.toBe(general);
     show.calls.all().forEach(({ object }) => object.destroy());
   });
+
+  it('should apply a whole configuration as one undo step', async () => {
+    const changed = CONFIG.replace(
+      '<cv-group id="g2" name="Two"/>',
+      '<cv-group id="g2" name="Two"/><cv-group id="g3" name="Three"/>'
+    );
+    const errors = await editor.applyContentSource(changed, 'AI change');
+
+    expect(errors).toEqual([]);
+    expect(editor.getCurrentContent()).toContain('Three');
+    editor.undo();
+    expect(editor.getCurrentContent()).not.toContain('Three');
+  });
+
+  it('should reject an invalid configuration without changing it', async () => {
+    editor._workerWrapper.validateXmlConfig.and.resolveTo([{ line: 1, message: 'bad' }]);
+    const before = editor.getCurrentContent();
+    const errors = await editor.applyContentSource('<config/>', 'AI change');
+
+    expect(errors).toEqual([{ line: 1, message: 'bad' }]);
+    expect(editor.getCurrentContent()).toBe(before);
+  });
+
+  it('should report when no configuration is loaded', async () => {
+    editor.getChildControl('tree').resetModel();
+    const errors = await editor.applyContentSource(CONFIG, 'AI change');
+
+    expect(errors.length).toBe(1);
+    expect(errors[0].message).toContain('No configuration');
+  });
 });

@@ -4,6 +4,7 @@
 
   "type": "object",
   "patternProperties": {
+    "^ai(\\..*)?$": { "$ref": "#/$defs/ai" },
     "^fritzbox(\\..*)?$": { "$ref": "#/$defs/login" },
     "^influx(\\..*)?$": { "$ref": "#/$defs/influx" },
     "^tr064(\\..*)?$": { "$ref": "#/$defs/login" }
@@ -31,6 +32,32 @@
     }
   },
   "$defs": {
+    "ai": {
+      "type": "object",
+      "description": "OpenAI-compatible large language model endpoint used by the AI assistant and config wizard.",
+      "properties": {
+        "enabled": { "type": "string", "enum": ["true", "false"], "description": "Enables the AI assistant and config wizard." },
+        "uri": { "type": "string", "format": "uri", "description": "Base URL of the OpenAI-compatible API endpoint." },
+        "key": { "type": "string", "description": "API key for the endpoint." },
+        "model": { "type": "string", "description": "Selected model identifier." },
+        "selfsigned": { "type": "string", "enum": ["true", "false"], "description": "Allow self-signed TLS certificates." },
+        "maxtokens": { "type": "string", "description": "Maximum number of tokens to generate." },
+        "temperature": { "type": "string", "description": "Sampling temperature." },
+        "headers": { "type": "array", "items": { "type": "string" }, "description": "Additional HTTP headers." },
+        "capabilities": {
+          "type": "object",
+          "description": "Cached result of the capability probe for the selected model.",
+          "properties": {
+            "tools": { "type": "boolean" },
+            "streaming": { "type": "boolean" },
+            "vision": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": ["enabled"],
+      "additionalProperties": false
+    },
     "login": {
       "type": "object",
       "properties": {

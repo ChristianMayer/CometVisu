@@ -52,15 +52,21 @@ return (object) [
     ],
     "addressFiles" => [
         "addresses" => [
+            realpath($configDir . "/media/eibga"),
             realpath($configDir . "/media/eibga.conf"),
+            "/etc/wiregate/eibga",
             "/etc/wiregate/eibga.conf",
         ],
         "mainGroups" => [
+            realpath($configDir . "/media/eibga_hg"),
             realpath($configDir . "/media/eibga_hg.conf"),
+            "/etc/wiregate/eibga_hg",
             "/etc/wiregate/eibga_hg.conf",
         ],
         "middleGroups" => [
+            realpath($configDir . "/media/eibga_mg"),
             realpath($configDir . "/media/eibga_mg.conf"),
+            "/etc/wiregate/eibga_mg",
             "/etc/wiregate/eibga_mg.conf",
         ],
     ],

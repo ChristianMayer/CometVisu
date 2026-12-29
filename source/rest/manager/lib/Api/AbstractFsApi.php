@@ -18,7 +18,6 @@
  * 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA
  */
 
-
 /**
  * CometVisu Manager backend
  * PHP version 7.4
@@ -92,7 +91,7 @@ abstract class AbstractFsApi
 
     /**
      * PUT copy
-     * Summary: Copy folder or file to a new place
+     * Summary: Copy file to a new place
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
@@ -106,6 +105,7 @@ abstract class AbstractFsApi
         $queryParams = $request->getQueryParams();
         $src = (key_exists('src', $queryParams)) ? $queryParams['src'] : null;
         $target = (key_exists('target', $queryParams)) ? $queryParams['target'] : null;
+        $force = (key_exists('force', $queryParams)) ? $queryParams['force'] : null;
         $message = "How about implementing copy as a PUT method in OpenAPIServer\Api\FsApi class?";
         throw new HttpNotImplementedException($request, $message);
     }
@@ -130,6 +130,7 @@ abstract class AbstractFsApi
         $body = $request->getParsedBody();
         $file = (key_exists('file', $request->getUploadedFiles())) ? $request->getUploadedFiles()['file'] : null;
         $filename = (isset($body['filename'])) ? $body['filename'] : null;
+        $filenameEncoding = (isset($body['filenameEncoding'])) ? $body['filenameEncoding'] : null;
         $force = (isset($body['force'])) ? $body['force'] : null;
         $message = "How about implementing create as a POST method in OpenAPIServer\Api\FsApi class?";
         throw new HttpNotImplementedException($request, $message);

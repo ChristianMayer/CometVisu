@@ -254,6 +254,20 @@ qx.Class.define('cv.ui.manager.editor.Source', {
           // swallowed by the global qooxdoo clipboard commands
           cv.ui.manager.editor.AbstractEditor.enableClipboardShortcuts(domElement, () => this._editor);
 
+          // convenience action to configure the AI assistant from the editor (useful when editing hidden.php)
+          if (this._editor && typeof this._editor.addAction === 'function') {
+            this._editor.addAction({
+              id: 'cometvisu-ai-settings',
+              label: this.tr('Configure AI assistant'),
+              contextMenuGroupId: 'navigation',
+              run: () => {
+                const dialog = new cv.ui.manager.ai.Settings();
+                dialog.addListener('close', () => dialog.destroy());
+                dialog.open();
+              }
+            });
+          }
+
           const baseVersion = cv.Version.VERSION.split('-')[0];
           const xhr = new qx.io.request.Xhr(qx.util.ResourceManager.getInstance().toUri('hidden-schema.json'));
 
@@ -511,6 +525,29 @@ qx.Class.define('cv.ui.manager.editor.Source', {
 
     getCurrentContent() {
       return this._editor.getValue();
+    },
+
+    /**
+     * Validate and replace the whole content with the given XML as one undo step, without any dialogs.
+     * @param source {String} XML of the whole configuration
+     * @return {Promise<Map[]>} errors, an empty array if it has been applied
+     */
+    async applyContentSource(source) {
+      if (this._workerWrapper) {
+        const result = await this._workerWrapper.validateXmlConfig(source);
+        if (result !== true) {
+          return Array.isArray(result) ? result : [{ line: 1, message: '' + result }];
+        }
+      }
+      if (this._editor && this._editor.getModel()) {
+        const model = this._editor.getModel();
+        this._editor.executeEdits('ai-assistant', [
+          { range: model.getFullModelRange(), text: source, forceMoveMarkers: true }
+        ]);
+        this._editor.pushUndoStop();
+        this._onContentChanged();
+      }
+      return [];
     },
 
     // overridden

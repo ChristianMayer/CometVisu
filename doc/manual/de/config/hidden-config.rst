@@ -51,7 +51,34 @@ für dafür üblichen Namen nach Einträgen suchen, wodurch sich der Konfigurati
 =================  ====================================================================  =======
 Name               Verwendung                                                            Default
 =================  ====================================================================  =======
+ai                 KI-Assistent und Konfigurations-Assistent
 fritzbox           :ref:`tr064`
 influx             :ref:`diagram`                                                        X
 proxy.whitelist    :ref:`Image-Komponente der Tile-Struktur <tile-component-image>`
 =================  ====================================================================  =======
+
+KI-Assistent
+-------------
+
+Der Eintrag ``ai`` konfiguriert den OpenAI-kompatiblen Endpunkt für den
+KI-Assistenten und den Konfigurations-Assistenten im Manager. Der Eintrag
+enthält diese Schlüssel:
+
+=================  ====================================================================
+Schlüssel          Verwendung
+=================  ====================================================================
+enabled            ``"true"`` aktiviert den Assistenten, ``"false"`` deaktiviert ihn.
+uri                Basis-URL des OpenAI-kompatiblen API-Endpunkts.
+key                API-Schlüssel für den Endpunkt.
+model              Kennung des ausgewählten Modells.
+selfsigned         ``"true"`` akzeptiert selbst signierte TLS-Zertifikate.
+maxtokens          Maximale Anzahl zu erzeugender Token.
+temperature        Sampling-Temperatur.
+headers            Zusätzliche HTTP-Header als Array von Zeichenketten.
+capabilities       Zwischengespeichertes Ergebnis der Funktionsprüfung des Modells.
+=================  ====================================================================
+
+Der Assistent ist deaktiviert, wenn der Eintrag fehlt oder ``enabled`` nicht
+``"true"`` ist. Der Manager fragt diese Werte beim ersten Start des Assistenten
+ab und überträgt sie über den Server, sodass der Schlüssel nicht auf jedem
+Client eingegeben werden muss.

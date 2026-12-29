@@ -170,4 +170,35 @@ describe('testing the context menu of a file in the manager', () => {
     expect(findStructure('<!-- <pages>')).toBeNull();
     expect(findStructure('')).toBeNull();
   });
+
+  it('should offer chatting with the AI only for configuration files', () => {
+    const menu = new cv.ui.manager.contextmenu.FileItem();
+    const isOffered = (name, path, props) => {
+      const file = new cv.ui.manager.model.FileItem(name, path);
+      file.set({ type: 'file', readable: true, writeable: true, ...props });
+      menu.configure(file);
+      const visible = menu.getChildControl('ai-chat-button').getVisibility() === 'visible';
+      menu.configure(null);
+      file.dispose();
+      return visible;
+    };
+
+    expect(isOffered('visu_config.xml')).toBeTrue();
+    expect(isOffered('style.css', 'media')).toBeFalse();
+    menu.destroy();
+  });
+
+  it('should ask the manager to chat about the selected configuration', () => {
+    const file = new cv.ui.manager.model.FileItem('visu_config.xml');
+    file.set({ type: 'file', readable: true, writeable: true });
+    const menu = new cv.ui.manager.contextmenu.FileItem(file);
+    menu.setActive(true);
+    const dispatch = spyOn(qx.event.message.Bus, 'dispatchByName');
+
+    menu._onAiChat();
+
+    expect(dispatch).toHaveBeenCalledWith('cv.manager.action.ai-chat-config', { file });
+    menu.destroy();
+    file.dispose();
+  });
 });

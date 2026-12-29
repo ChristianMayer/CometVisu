@@ -115,6 +115,10 @@ qx.Class.define('cv.ui.manager.contextmenu.FileItem', {
             : 'excluded'
         );
 
+        this.getChildControl('ai-chat-button').setVisibility(
+          file.isConfigFile() && !isBackup ? 'visible' : 'excluded'
+        );
+
         this.getChildControl('delete-button').setLabel(file.isTrash() ? this.tr('Clear') : this.tr('Delete'));
 
         // create compare menu
@@ -233,6 +237,7 @@ qx.Class.define('cv.ui.manager.contextmenu.FileItem', {
       this.add(new qx.ui.menu.Separator());
       this.add(this.getChildControl('open-button'));
       this.add(this.getChildControl('open-with-button'));
+      this.add(this.getChildControl('ai-chat-button'));
       if (!this._noCompare) {
         this.add(this.getChildControl('compare-with-button'));
       }
@@ -330,6 +335,14 @@ qx.Class.define('cv.ui.manager.contextmenu.FileItem', {
     _onConvert() {
       if (this._selectedNode && this.isActive()) {
         qx.event.message.Bus.dispatchByName('cv.manager.action.convertToTile', {
+          file: this._selectedNode
+        });
+      }
+    },
+
+    _onAiChat() {
+      if (this._selectedNode && this.isActive()) {
+        qx.event.message.Bus.dispatchByName('cv.manager.action.ai-chat-config', {
           file: this._selectedNode
         });
       }
@@ -462,6 +475,13 @@ qx.Class.define('cv.ui.manager.contextmenu.FileItem', {
           );
 
           control.addListener('execute', this._onConvert, this);
+          break;
+
+        case 'ai-chat-button':
+          control = new qx.ui.menu.Button(this.tr('Chat with AI about this config'));
+
+          control.exclude();
+          control.addListener('execute', this._onAiChat, this);
           break;
       }
 

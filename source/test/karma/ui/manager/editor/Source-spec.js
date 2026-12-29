@@ -166,4 +166,39 @@ describe('testing the text editor', () => {
       'txt'
     ]);
   });
+
+  it('should validate and apply a whole configuration as one undo step', async () => {
+    const validate = jasmine.createSpy('validateXmlConfig').and.resolveTo(true);
+    editor._workerWrapper = { validateXmlConfig: validate };
+    const range = { start: 1 };
+    const executeEdits = jasmine.createSpy('executeEdits');
+    editor._editor = {
+      getModel: () => ({ getFullModelRange: () => range }),
+      executeEdits,
+      pushUndoStop: jasmine.createSpy('pushUndoStop')
+    };
+    editor._onContentChanged = jasmine.createSpy('_onContentChanged');
+
+    const errors = await editor.applyContentSource('<config/>');
+
+    expect(errors).toEqual([]);
+    expect(validate).toHaveBeenCalledWith('<config/>');
+    expect(executeEdits).toHaveBeenCalledWith('ai-assistant', [
+      { range, text: '<config/>', forceMoveMarkers: true }
+    ]);
+    expect(editor._editor.pushUndoStop).toHaveBeenCalled();
+    expect(editor._onContentChanged).toHaveBeenCalled();
+  });
+
+  it('should reject an invalid configuration in the text editor', async () => {
+    const errors = [{ line: 1, message: 'bad' }];
+    editor._workerWrapper = { validateXmlConfig: jasmine.createSpy('validateXmlConfig').and.resolveTo(errors) };
+    const executeEdits = jasmine.createSpy('executeEdits');
+    editor._editor = { getModel: () => ({}), executeEdits };
+    editor._onContentChanged = jasmine.createSpy('_onContentChanged');
+
+    expect(await editor.applyContentSource('<config/>')).toEqual(errors);
+    expect(executeEdits).not.toHaveBeenCalled();
+    expect(editor._onContentChanged).not.toHaveBeenCalled();
+  });
 });
