@@ -281,6 +281,7 @@ qx.Class.define('cv.Config', {
       pure: [
         // broken: 'alaska',
         // broken: 'alaska_slim',
+        'ceramic',
         'discreet',
         'discreet_sand',
         'discreet_slim',

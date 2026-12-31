@@ -177,6 +177,7 @@ describe('the suggestions for the values of a config', () => {
     expect(provider.getPlugins().map(({ insertText }) => insertText)).toContain('diagram');
     expect(provider.getTransforms('dp').map(({ value }) => value)).toContain('DPT:1.001');
     expect(provider.getDesigns('dp', null, 'pure')).toContain({ label: 'metal', value: 'metal' });
+    expect(provider.getDesigns('dp', null, 'pure')).toContain({ label: 'ceramic', value: 'ceramic' });
     expect(provider.getDesigns('dp', null, 'tile')).not.toContain({ label: 'metal', value: 'metal' });
   });
 });

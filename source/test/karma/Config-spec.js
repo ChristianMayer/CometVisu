@@ -189,6 +189,8 @@ describe('testing cv.Config', () => {
 
   it('should know the structure of a design', () => {
     expect(cv.Config.getStructureName('metal')).toBe('pure');
+    expect(cv.Config.getStructureName('ceramic')).toBe('pure');
+    expect(cv.Config.getDesignPath('ceramic')).toBe('designs/pure/ceramic');
     expect(cv.Config.getStructureName('tile')).toBe('tile');
     expect(cv.Config.getStructureName('own')).toBe('pure');
     cv.Config.configSettings.structure = 'tile';
