@@ -67,11 +67,13 @@
   container-type: normal;
 }
 
-#navbarLeft .widget_container,
-#navbarRight .widget_container {
+:is(#navbarLeft, #navbarRight) .widget_container {
   float: none;
-  width: 100% !important;
   container-type: normal;
+}
+
+:is(#navbarLeft, #navbarRight) .widget_container:not(.widgetinfo, .widgetinfo *) {
+  width: 100% !important;
 }
 
 .navbar > h2 {
@@ -104,7 +106,7 @@
 
 .navbar .widget > .label {
   padding: 0;
-  font-size: var(--cv-text-xs);
+  font-size: max(0.875rem, var(--cv-text-sm));
   color: var(--cv-text-muted);
 }
 
@@ -147,14 +149,57 @@
   object-fit: contain;
 }
 
-.navbar .widgetinfo,
-.navbar .widget.infoaction .widget_container.widgetinfo {
-  top: 0;
-  right: 0;
+/* A destination with a live value has two content areas. Wrapping the badge
+ * as a unit also accommodates long names in a fixed-width side navbar. */
+.navbar .widget.pagejump.infoaction {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: center;
+  column-gap: 0.4em;
+  row-gap: 0.25em;
+}
+
+.navbar .pagejump > .actor:empty {
+  display: none;
+}
+
+.navbar .pagejump.infoaction > .label {
+  margin: 0;
+}
+
+.navbar .pagejump.infoaction > .widgetinfo > .widget_container {
+  width: auto !important;
+}
+
+.navbar .widget.infoaction > .widget_container.widgetinfo {
+  position: static;
+  flex: 0 0 auto;
+  width: auto !important;
+  max-width: 100%;
+  margin-inline-start: auto;
 }
 
 .navbar .widget.infoaction .widget_container.widgetinfo .widget {
-  padding: 0.1em 0.45em;
+  padding: 0.2em 0.45em;
+  background: var(--cv-surface-sunken);
+  color: var(--cv-text);
+  border: 0;
+  box-shadow: inset 0 -2px var(--cv-accent);
+}
+
+.navbar .widget.group {
+  display: block;
+  padding: 0;
+}
+
+.navbar .group-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar .widget.group .group-header {
+  font-size: max(0.875rem, var(--cv-text-sm));
+  color: var(--cv-text-muted);
 }
 
 /* legacy navbar sub-elements that need neutralising */

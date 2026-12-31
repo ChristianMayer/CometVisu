@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ceramic Pure demo, based on visu_config_demo_flat.xml.
+     Copyright (c) 2010-2026, Christian Mayer and the CometVisu contributors.
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<pages xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../visu_config.xsd"
+       lib_version="10" design="ceramic" scroll_speed="0">
+  <meta>
+    <files><file type="js">resource/demo/media/ceramic-flat.js</file></files>
+    <mappings>
+      <mapping name="Licht">
+        <entry value="0">Aus</entry>
+        <entry value="1">An</entry>
+      </mapping>
+      <mapping name="Tonquelle">
+        <entry value="0">Radio</entry>
+        <entry value="1">Bluetooth</entry>
+        <entry value="2">TV</entry>
+      </mapping>
+      <mapping name="Fensterstellung">
+        <entry value="0"><icon name="fts_window_2w"/>zu</entry>
+        <entry value="1"><icon name="fts_window_2w_open_lr"/>offen</entry>
+      </mapping>
+    </mappings>
+  </meta>
+  <page name="Wohnung">
+    <navbar position="top">
+      <pagejump target="Wohnung"><label><icon name="control_building_empty"/>Wohnung</label></pagejump>
+      <pagejump target="Bad">
+        <label><icon name="scene_bath"/>Bad</label>
+        <widgetinfo><info format="%.1f °C"><address transform="DPT:9">12/7/35</address></info></widgetinfo>
+      </pagejump>
+    </navbar>
+    <group name="Solltemperaturen" class="temperature-scale" flavour="antimony">
+      <layout colspan="6" colspan-m="6" colspan-s="12"/>
+      <info format="%.1f °C">
+        <layout colspan="2" colspan-m="2" colspan-s="4"/>
+        <label>Wohnzimmer</label>
+        <address transform="DPT:9" mode="read">12/7/15</address>
+      </info>
+      <info format="%.1f °C">
+        <layout colspan="2" colspan-m="2" colspan-s="4"/>
+        <label>Schlafzimmer</label>
+        <address transform="DPT:9" mode="read">12/7/25</address>
+      </info>
+      <info format="%.1f °C">
+        <layout colspan="2" colspan-m="2" colspan-s="4"/>
+        <label>Bad</label>
+        <address transform="DPT:9" mode="read">12/7/35</address>
+      </info>
+    </group>
+    <group name="Fenster und Balkontür" class="comparison">
+      <layout colspan="6" colspan-m="6" colspan-s="12"/>
+      <switch mapping="Fensterstellung" bind_click_to_widget="true">
+        <label>Wohnzimmer</label>
+        <address transform="DPT:1.001">12/7/10</address>
+      </switch>
+      <switch mapping="Fensterstellung" bind_click_to_widget="true">
+        <label>Balkon</label>
+        <address transform="DPT:1.001">12/7/11</address>
+      </switch>
+      <switch mapping="Fensterstellung" bind_click_to_widget="true">
+        <label>Küche</label>
+        <address transform="DPT:1.001">12/7/12</address>
+      </switch>
+    </group>
+    <group name="Heizung" flavour="antimony">
+      <layout colspan="6" colspan-m="12"/>
+      <multitrigger showstatus="true" elementsPerLine="0">
+        <layout colspan="3" colspan-m="6" colspan-s="12"/>
+        <label>Betriebsart</label>
+        <address transform="DPT:20.102">12/7/13</address>
+        <buttons>
+          <button label="Auto">auto</button>
+          <button label="Komfort">comfort</button>
+          <button label="Eco">economy</button>
+        </buttons>
+      </multitrigger>
+      <slide min="10" max="30" step="0.5" format="%.1f °C">
+        <layout colspan="3" colspan-m="6" colspan-s="12"/>
+        <label>Sollwert Wohnen</label>
+        <address transform="DPT:9">12/7/15</address>
+      </slide>
+    </group>
+    <group name="Wohnlicht" flavour="sodium">
+      <layout colspan="6" colspan-m="12"/>
+      <switch mapping="Licht" bind_click_to_widget="true">
+        <layout colspan="2" colspan-m="3" colspan-s="6"/>
+        <label>Leselampe</label>
+        <address transform="DPT:1.001">12/7/21</address>
+      </switch>
+      <trigger value="0" mapping="Licht" bind_click_to_widget="true">
+        <layout colspan="1" colspan-m="3" colspan-s="6"/>
+        <label>Leselicht aus</label>
+        <address transform="DPT:1.001" mode="write">12/7/21</address>
+      </trigger>
+      <slide min="0" max="100" format="%d %%">
+        <layout colspan="3" colspan-m="6" colspan-s="12"/>
+        <label>Deckenlicht</label>
+        <address transform="DPT:5.001">12/7/14</address>
+      </slide>
+    </group>
+    <group name="Stromversorgung" flavour="sodium" class="power-scale">
+      <layout colspan="12"/>
+      <roundbar min="0" max="100" preset="bridge" axiswidth="6" fontsize="23" format="%d %%">
+        <layout colspan="3" colspan-m="3" colspan-s="6"/>
+        <label>Batterieladung</label>
+        <address transform="DPT:5.001" mode="read">12/7/80</address>
+      </roundbar>
+      <info format="%.1f kW">
+        <layout colspan="3" colspan-m="3" colspan-s="6"/>
+        <label>Solarleistung</label>
+        <address transform="DPT:9" mode="read">12/7/81</address>
+      </info>
+      <info format="%.1f kW">
+        <layout colspan="3" colspan-m="3" colspan-s="6"/>
+        <label>Hausverbrauch</label>
+        <address transform="DPT:9" mode="read">12/7/82</address>
+      </info>
+      <info format="%.1f kW">
+        <layout colspan="3" colspan-m="3" colspan-s="6"/>
+        <label>Einspeisung</label>
+        <address transform="DPT:9" mode="read">12/7/83</address>
+      </info>
+    </group>
+    <group name="Sonnenschutz" flavour="potassium">
+      <layout colspan="12"/>
+      <multitrigger showstatus="true" elementsPerLine="2">
+        <layout colspan="3" colspan-m="4" colspan-s="6"/>
+        <label>Raffstore</label>
+        <address transform="DPT:5.001">12/7/60</address>
+        <buttons>
+          <button label="Offen">0</button>
+          <button label="Halb">50</button>
+          <button label="Schatten">80</button>
+          <button label="Zu">100</button>
+        </buttons>
+      </multitrigger>
+      <slide min="0" max="100" step="1" format="%d %%">
+        <layout colspan="4" colspan-m="4" colspan-s="6"/>
+        <label>Behanghöhe</label>
+        <address transform="DPT:5.001">12/7/60</address>
+      </slide>
+      <info format="%.1f °C">
+        <layout colspan="3" colspan-m="2" colspan-s="6"/>
+        <label>Außenluft</label>
+        <address transform="DPT:9" mode="read">12/7/61</address>
+      </info>
+      <info format="%d km/h">
+        <layout colspan="2" colspan-m="2" colspan-s="6"/>
+        <label>Wind</label>
+        <address transform="DPT:9" mode="read">12/7/62</address>
+      </info>
+    </group>
+    <page name="Bad" visible="false">
+      <group name="Ambientelicht" flavour="sodium">
+        <layout colspan="12"/>
+        <colorchooser controls="triangle">
+          <layout colspan="3" colspan-m="6" colspan-s="6"/>
+          <label>Farbwahl</label>
+          <address transform="DPT:5.001" variant="r">12/7/37</address>
+          <address transform="DPT:5.001" variant="g">12/7/38</address>
+          <address transform="DPT:5.001" variant="b">12/7/39</address>
+        </colorchooser>
+        <rgb>
+          <layout colspan="3" colspan-m="6" colspan-s="6"/>
+          <label>Lichtfarbe</label>
+          <address transform="DPT:5.010" variant="r" mode="read">12/7/37</address>
+          <address transform="DPT:5.010" variant="g" mode="read">12/7/38</address>
+          <address transform="DPT:5.010" variant="b" mode="read">12/7/39</address>
+        </rgb>
+        <slide min="0" max="100" format="%d %%" flavour="lithium">
+          <layout colspan="2" colspan-m="4" colspan-s="12"/>
+          <label>Rot</label>
+          <address transform="DPT:5.001">12/7/37</address>
+        </slide>
+        <slide min="0" max="100" format="%d %%" flavour="boron">
+          <layout colspan="2" colspan-m="4" colspan-s="12"/>
+          <label>Grün</label>
+          <address transform="DPT:5.001">12/7/38</address>
+        </slide>
+        <slide min="0" max="100" format="%d %%" flavour="antimony">
+          <layout colspan="2" colspan-m="4" colspan-s="12"/>
+          <label>Blau</label>
+          <address transform="DPT:5.001">12/7/39</address>
+        </slide>
+      </group>
+      <group name="Audio" flavour="potassium">
+        <layout colspan="12"/>
+        <toggle mapping="Tonquelle">
+          <layout colspan="3" colspan-m="3" colspan-s="6"/>
+          <label>Quelle wechseln</label>
+          <address transform="DPT:5.010">12/7/31</address>
+        </toggle>
+        <infotrigger uplabel="+" downlabel="−" upvalue="1" downvalue="-1" min="0" max="2"
+                     infoposition="middle" change="absolute" mapping="Tonquelle">
+          <layout colspan="3" colspan-m="3" colspan-s="6"/>
+          <label>Eingang</label>
+          <address transform="DPT:5.010">12/7/31</address>
+        </infotrigger>
+        <slide min="0" max="100" format="%d %%">
+          <layout colspan="6" colspan-m="6" colspan-s="12"/>
+          <label>Lautstärke</label>
+          <address transform="DPT:5.001">12/7/32</address>
+        </slide>
+      </group>
+      <group name="Raumklima" flavour="antimony">
+        <layout colspan="12"/>
+        <info format="%d %%">
+          <layout colspan="3" colspan-m="3" colspan-s="6"/>
+          <label>Luftfeuchte</label>
+          <address transform="DPT:5.001" mode="read">12/7/33</address>
+        </info>
+        <infotrigger uplabel="+" downlabel="−" upvalue="0.5" downvalue="-0.5" min="10" max="30"
+                     infoposition="middle" change="absolute" format="%.1f °C">
+          <layout colspan="4" colspan-m="4" colspan-s="6"/>
+          <label>Solltemperatur</label>
+          <address transform="DPT:9">12/7/35</address>
+        </infotrigger>
+        <multitrigger showstatus="true" elementsPerLine="0">
+          <layout colspan="5" colspan-m="5" colspan-s="12"/>
+          <label>Lüftung</label>
+          <address transform="DPT:5.010">12/7/34</address>
+          <buttons>
+            <button label="Aus">0</button>
+            <button label="Leise">1</button>
+            <button label="Intensiv">2</button>
+          </buttons>
+        </multitrigger>
+      </group>
+    </page>
+  </page>
+</pages>

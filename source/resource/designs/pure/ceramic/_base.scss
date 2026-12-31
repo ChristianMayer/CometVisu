@@ -40,14 +40,12 @@ body {
   /* Dark berry atmosphere like the original Ceramic backdrop, rebuilt as
    * scalable gradients, plus a very faint triangular grid like the reference
    * dashboard panels. The berry tint follows --cv-accent. */
-  background-color: hsl(345 20% 8%);
+  background-color: var(--cv-stage);
   background-image:
-    radial-gradient(60% 45% at 72% 8%, color-mix(in srgb, var(--cv-accent) 30%, transparent), transparent 68%),
-    radial-gradient(55% 45% at 12% 22%, color-mix(in srgb, var(--cv-accent) 18%, transparent), transparent 70%),
-    radial-gradient(75% 60% at 85% 100%, hsl(345 36% 14% / 0.75), transparent 70%),
-    repeating-linear-gradient(60deg, hsl(345 30% 92% / 0.022) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(-60deg, hsl(345 30% 92% / 0.022) 0 1px, transparent 1px 44px),
-    linear-gradient(160deg, hsl(345 18% 12%), hsl(345 22% 5%));
+    radial-gradient(ellipse at 86% 0%, var(--cv-accent-soft), transparent 54%),
+    repeating-linear-gradient(60deg, hsl(330 25% 94% / 0.018) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(-60deg, hsl(330 25% 94% / 0.018) 0 1px, transparent 1px 48px),
+    linear-gradient(135deg, var(--cv-stage), var(--cv-stage-shadow));
   background-size: cover;
   color: var(--cv-text);
   font-family: var(--cv-font-sans);

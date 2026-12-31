@@ -9,9 +9,9 @@
   color-scheme: dark;
 
   /* ---- accent hint (muted berry default; flavours rotate this) ---- */
-  --cv-accent: hsl(345 36% 56%);
-  --cv-accent-bright: hsl(345 46% 68%);
-  --cv-accent-deep: hsl(345 32% 40%);
+  --cv-accent: hsl(337 46% 65%);
+  --cv-accent-bright: hsl(337 55% 78%);
+  --cv-accent-deep: hsl(337 43% 39%);
   --cv-accent-soft: color-mix(in srgb, var(--cv-accent) 22%, transparent);
   --cv-accent-glow: color-mix(in srgb, var(--cv-accent) 32%, transparent);
 
@@ -20,6 +20,7 @@
   --cv-accent-blue: hsl(205 42% 58%);
   --cv-accent-purple: hsl(285 36% 62%);
   --cv-accent-amber: hsl(42 55% 56%);
+  --cv-mapped-red: hsl(354 48% 66%);
   --cv-error: hsl(4 58% 54%);
   --cv-error-soft: color-mix(in srgb, var(--cv-error) 22%, transparent);
 
@@ -36,11 +37,11 @@
   --cv-surface-border: hsl(345 20% 4% / 0.78);
 
   /* ---- neutral-warm ceramic surfaces ---- */
-  --cv-surface: hsl(345 10% 17%);
-  --cv-surface-raised: hsl(345 10% 21%);
-  --cv-surface-hover: hsl(345 10% 25%);
-  --cv-surface-sunken: hsl(345 12% 11%);
-  --cv-surface-deep: hsl(345 14% 7%);
+  --cv-surface: hsl(227 12% 18%);
+  --cv-surface-raised: hsl(226 12% 21%);
+  --cv-surface-hover: hsl(225 12% 26%);
+  --cv-surface-sunken: hsl(228 14% 13%);
+  --cv-surface-deep: hsl(230 15% 9%);
 
   /* ---- translucent overlays (inspiration: photo panels / header bars) ---- */
   --cv-glass: hsl(345 14% 10% / 0.66);
@@ -75,8 +76,12 @@
   --cv-space-5: 1.5rem;
   --cv-space-6: 2rem;
 
-  --cv-gap: clamp(2px, 0.35vw, 4px);
-  --cv-page-padding: clamp(3px, 0.7vw, 10px);
+  --cv-gap: var(--cv-seam);
+  --cv-seam: 1px;
+  --cv-heading-inset: clamp(0.8rem, 1.4vw, 1.2rem);
+  --cv-stage: hsl(325 18% 12%);
+  --cv-stage-shadow: hsl(232 15% 8%);
+  --cv-page-padding: clamp(6px, 1.2vw, 20px);
   --cv-tile-padding: clamp(0.45rem, 0.8vw, 0.85rem);
   --cv-tile-min-height: 3.2rem;
   --cv-group-padding: clamp(0.5rem, 0.8vw, 0.85rem);
