@@ -1,0 +1,34 @@
+/* Ceramic mobile refinements (loaded below cv.Config.maxMobileScreenWidth). */
+
+:root {
+  --cv-page-padding: 0.5rem;
+  --cv-tile-padding: 0.55rem;
+  --cv-font-size-root: clamp(13px, 3.6vw, 16px);
+  --cv-tile-min-height: 3rem;
+}
+
+#bottom {
+  display: none;
+}
+
+.page > .clearfix:not(.navbar) {
+  gap: var(--cv-gap);
+}
+
+#navbarTop,
+#navbarBottom {
+  padding: var(--cv-space-1) var(--cv-space-2);
+}
+
+#navbarTop > .navbar,
+#navbarBottom > .navbar {
+  padding: var(--cv-space-1);
+  gap: var(--cv-space-1);
+}
+
+/* keep the top/bottom bars scrollable instead of wrapping */
+#navbarTop > .navbar,
+#navbarBottom > .navbar {
+  overflow-x: auto;
+  white-space: nowrap;
+}

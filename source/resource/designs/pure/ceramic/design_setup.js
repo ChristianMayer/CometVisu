@@ -21,17 +21,14 @@
 //
 //////////////////////////////////////////////////////////////////////////////
 
-qx.event.message.Bus.subscribe("setup.dom.finished.before", function() {
+qx.event.message.Bus.subscribe('setup.dom.finished.before', function() {
   document.querySelector('#navbarLeft').dataset['columns'] = 6;
-  document.querySelector('#main').dataset['columns'] = 12;
   document.querySelector('#navbarRight').dataset['columns'] = 6;
+
+  // The CSS grid uses the same column count as the pure layout engine.
+  // Expose it as a custom property so the grid template follows the config.
+  const settings = cv.Config.configSettings || {};
+  const columns = String(parseFloat(settings.defaultColumns || cv.Config.defaultColumns || 12));
+  document.querySelector('#main').dataset['columns'] = columns;
+  document.documentElement.style.setProperty('--cv-columns', columns);
 });
-/*
-templateEngine.defaults = { plugin: { controllerinput: {
-  sparklineWidth: 1.5,
-  sparklineSpotradius: 3,
-  colorActual:   'hsl(225,80%,50%)',
-  colorSetpoint: 'hsl(45,80%,50%)',
-  colorControl:  'hsl(345,80%,50%)'
-}}};
-*/

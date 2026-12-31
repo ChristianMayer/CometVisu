@@ -1,0 +1,25 @@
+/* Design preview swatches (design_preview.html) — flat ceramic tiles with the
+ * berry accent strip. */
+
+div#demo_1,
+div#demo_2,
+div#demo_3 {
+  width: 100%;
+}
+
+div#demo_1 {
+  height: 30px;
+  background: linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
+}
+
+div#demo_2 {
+  height: 2px;
+  background: var(--cv-accent);
+}
+
+div#demo_3 {
+  height: 58px;
+  background:
+    linear-gradient(180deg, hsl(345 30% 95% / 0.05), transparent 30%),
+    linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
+}

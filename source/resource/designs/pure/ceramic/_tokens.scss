@@ -1,0 +1,139 @@
+/* Ceramic design tokens — dark berry-graphite ceramic with a muted berry accent
+ * ---------------------------------------------------------------------------
+ * Surfaces stay quiet and neutral-warm (like the original Ceramic design), the
+ * berry tone is used as ambient light and as accent hint on strips, bars and
+ * small badges. Red is reserved for real errors (--cv-error).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- accent hint (muted berry default; flavours rotate this) ---- */
+  --cv-accent: hsl(345 36% 56%);
+  --cv-accent-bright: hsl(345 46% 68%);
+  --cv-accent-deep: hsl(345 32% 40%);
+  --cv-accent-soft: color-mix(in srgb, var(--cv-accent) 22%, transparent);
+  --cv-accent-glow: color-mix(in srgb, var(--cv-accent) 32%, transparent);
+
+  /* semantic data colours (mappings, charts) — muted */
+  --cv-accent-green: hsl(105 36% 52%);
+  --cv-accent-blue: hsl(205 42% 58%);
+  --cv-accent-purple: hsl(285 36% 62%);
+  --cv-accent-amber: hsl(42 55% 56%);
+  --cv-error: hsl(4 58% 54%);
+  --cv-error-soft: color-mix(in srgb, var(--cv-error) 22%, transparent);
+
+  /* ---- text and ink ---- */
+  --cv-text: hsl(345 30% 94%);
+  --cv-text-muted: hsl(345 14% 72%);
+  --cv-text-faint: hsl(345 10% 56%);
+  --cv-ink: hsl(345 25% 8%);
+
+  /* ---- lines and borders (original Ceramic bevel: light top/left, dark bottom/right) ---- */
+  --cv-hairline: hsl(345 30% 90% / 0.12);
+  --cv-hairline-strong: hsl(345 30% 90% / 0.28);
+  --cv-text-border: hsl(345 30% 92% / 0.28);
+  --cv-surface-border: hsl(345 20% 4% / 0.78);
+
+  /* ---- neutral-warm ceramic surfaces ---- */
+  --cv-surface: hsl(345 10% 17%);
+  --cv-surface-raised: hsl(345 10% 21%);
+  --cv-surface-hover: hsl(345 10% 25%);
+  --cv-surface-sunken: hsl(345 12% 11%);
+  --cv-surface-deep: hsl(345 14% 7%);
+
+  /* ---- translucent overlays (inspiration: photo panels / header bars) ---- */
+  --cv-glass: hsl(345 14% 10% / 0.66);
+  --cv-glass-strong: hsl(345 14% 8% / 0.86);
+  --cv-glass-highlight: hsl(345 40% 95% / 0.09);
+  --cv-glass-blur: 8px;
+
+  /* ---- porcelain (light tactile surface for pressed/active controls) ---- */
+  --cv-porcelain-top: hsl(345 20% 96%);
+  --cv-porcelain-bottom: hsl(345 14% 86%);
+  --cv-porcelain-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.85);
+
+  /* ---- elevation ---- */
+  --cv-shadow-color: 345 25% 2%;
+  --cv-shadow-sm: 0 1px 2px hsl(var(--cv-shadow-color) / 0.55);
+  --cv-shadow-md: 0 3px 10px hsl(var(--cv-shadow-color) / 0.55);
+  --cv-shadow-lg: 0 10px 26px -8px hsl(var(--cv-shadow-color) / 0.75);
+  --cv-shadow-glow: 0 8px 24px -12px var(--cv-accent-glow);
+
+  /* ---- shape: Ceramic is flat and crisp, not pill-shaped ---- */
+  --cv-radius-xs: 1px;
+  --cv-radius-sm: 2px;
+  --cv-radius-md: 3px;
+  --cv-radius-lg: 4px;
+  --cv-radius-xl: 6px;
+
+  /* ---- spacing: tight tile grid like the original Ceramic ---- */
+  --cv-space-1: 0.25rem;
+  --cv-space-2: 0.5rem;
+  --cv-space-3: 0.75rem;
+  --cv-space-4: 1rem;
+  --cv-space-5: 1.5rem;
+  --cv-space-6: 2rem;
+
+  --cv-gap: clamp(2px, 0.35vw, 4px);
+  --cv-page-padding: clamp(3px, 0.7vw, 10px);
+  --cv-tile-padding: clamp(0.45rem, 0.8vw, 0.85rem);
+  --cv-tile-min-height: 3.2rem;
+  --cv-group-padding: clamp(0.5rem, 0.8vw, 0.85rem);
+  --cv-overhang: clamp(0.45rem, 0.8vw, 0.8rem);
+
+  /* ---- typography ---- */
+  --cv-font-sans: 'Josefin Sans', 'Segoe UI', Helvetica, sans-serif;
+  --cv-font-size-root: clamp(14px, 0.55vw + 12px, 22px);
+  --cv-text-xs: 0.68em;
+  --cv-text-sm: 0.8em;
+  --cv-text-md: 1em;
+  --cv-text-lg: 1.25em;
+  --cv-value-size: clamp(1.25em, 9cqi, 2.6em);
+  --cv-label-tracking: 0.09em;
+
+  /* ---- motion ---- */
+  --cv-motion-fast: 120ms;
+  --cv-motion-medium: 300ms;
+  --cv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- stacking ---- */
+  --cv-z-ambient: 0;
+  --cv-z-page: 1;
+  --cv-z-overhang: 5;
+  --cv-z-navbar: 50;
+  --cv-z-popup: 100;
+
+  /* ---- platform token bridge (shared design contract) ---- */
+  --primaryText: var(--cv-text);
+  --secondaryText: var(--cv-text-muted);
+  --buttonBackground: var(--cv-surface-raised);
+  --tileBackground: var(--cv-surface);
+  --borderColor: var(--cv-surface-border);
+  --primaryColor: var(--cv-accent);
+  --greenBackground: hsl(105 30% 26%);
+
+  --chart-background: hsl(345 14% 9% / 0.72);
+  --chart-grid-color: var(--cv-hairline-strong);
+  --chart-label-color: var(--cv-text-muted);
+  --chart-legend-background: var(--cv-glass-strong);
+  --chart-legend-border: var(--cv-hairline);
+  --chart-tooltip-background: var(--cv-surface-raised);
+  --chart-tooltip-border: var(--cv-hairline);
+  --chart-tooltip-text: var(--cv-text);
+  --chart-series-1: var(--cv-accent);
+  --chart-series-2: var(--cv-accent-blue);
+  --chart-series-3: var(--cv-accent-green);
+  --chart-series-4: var(--cv-accent-purple);
+  --chart-series-5: var(--cv-accent-amber);
+
+  --gaugeSurface: linear-gradient(hsl(345 12% 22%), hsl(345 12% 12%));
+  --gaugeValueColor: var(--cv-text);
+  --gaugePointerColor: var(--cv-accent);
+
+  --cv-screensaver-background: hsl(345 14% 6%);
+  --cv-screensaver-color: var(--cv-text);
+
+  /* overridable by design_setup.js from the runtime configuration */
+  --cv-columns: 12;
+}

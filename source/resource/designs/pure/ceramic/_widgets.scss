@@ -1,0 +1,546 @@
+/* Ceramic widget layer — reference set for the foundation.
+ * Flat rectangular controls like the original Ceramic design, the restored
+ * moving state bar on keys, a glazed tick slider with a porcelain value box,
+ * and inspiration-style coloured blocks for badges/labels.
+ */
+
+/* semantic colour helpers (text/mapping colours; no filled backgrounds) */
+.red {
+  color: var(--cv-error);
+}
+
+.green {
+  color: var(--cv-accent-green);
+}
+
+.blue {
+  color: var(--cv-accent-blue);
+}
+
+.purple {
+  color: var(--cv-accent-purple);
+}
+
+.yellow,
+.orange {
+  color: var(--cv-accent-amber);
+}
+
+.white {
+  color: var(--cv-text);
+}
+
+.grey,
+.silver {
+  color: var(--cv-text-muted);
+}
+
+.black {
+  color: var(--cv-ink);
+}
+
+/* ---- text ---- */
+.widget.text {
+  justify-content: center;
+}
+
+.widget.text > .label {
+  font-size: var(--cv-text-md);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cv-text);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* ---- info ---- */
+.widget.info .actor .value:not(.ui-slider-range) {
+  font-size: clamp(1.5em, 13cqi, 3.2em);
+}
+
+/* ---- infoaction: coloured value block overhanging the tile corner ---- */
+.widget.infoaction .widget_container {
+  /* absolute/auto-sized children must not be collapsed by inline-size containment */
+  container-type: normal;
+}
+
+.widget.infoaction .widget_container.widgetinfo {
+  top: calc(-1 * var(--cv-overhang) * 0.5);
+  right: calc(-1 * var(--cv-overhang) * 0.5);
+  z-index: var(--cv-z-overhang);
+}
+
+.widget.infoaction .widget_container.widgetinfo .widget {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.6em;
+  min-height: 0;
+  border: 1px solid var(--cv-surface-border);
+  border-radius: var(--cv-radius-sm);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cv-accent) 86%, white), var(--cv-accent));
+  color: var(--cv-ink);
+  box-shadow: 0 3px 8px hsl(var(--cv-shadow-color) / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.35);
+}
+
+.widget.infoaction .widget_container.widgetinfo .label {
+  color: color-mix(in srgb, var(--cv-ink) 70%, transparent);
+  font-size: var(--cv-text-xs);
+}
+
+.widget.infoaction .widget_container.widgetinfo .actor {
+  width: auto;
+}
+
+.widget.infoaction .widget_container.widgetinfo .actor .value:not(.ui-slider-range) {
+  color: inherit;
+  font-size: var(--cv-text-md);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.widget.infoaction > .widget_container.widgetaction > .widget {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---- switch: rectangular key + restored moving state bar ----
+ * The bar sits on the top edge and glides left (off) → right (on); the pressed
+ * key turns into a light porcelain chip. No red fills. */
+.widget.switch .actor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: auto;
+  min-width: 4em;
+  padding: 0.55em 1.05em;
+  border: 1px solid var(--cv-text-border);
+  border-radius: var(--cv-radius-sm);
+  background: linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
+  color: var(--cv-text);
+  box-shadow: 2px 3px 7px hsl(var(--cv-shadow-color) / 0.5);
+  cursor: pointer;
+  overflow: visible;
+  transition:
+    background var(--cv-motion-fast) var(--cv-ease-out),
+    color var(--cv-motion-fast) var(--cv-ease-out),
+    border-color var(--cv-motion-fast) var(--cv-ease-out),
+    box-shadow var(--cv-motion-fast) var(--cv-ease-out);
+}
+
+/* the moving state bar (original Ceramic idea, refined) */
+.widget.switch .actor::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 6%;
+  width: 34%;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--cv-accent);
+  box-shadow: 0 0 8px var(--cv-accent-glow);
+  pointer-events: none;
+  transition:
+    left var(--cv-motion-medium) var(--cv-ease-out),
+    background var(--cv-motion-fast) var(--cv-ease-out);
+}
+
+.widget.switch .actor.switchPressed::before {
+  left: 60%;
+}
+
+.widget.switch .actor .value {
+  font-size: var(--cv-text-lg);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.widget.switch .actor.switchPressed {
+  border-color: var(--cv-surface-border);
+  background: linear-gradient(180deg, var(--cv-porcelain-top), var(--cv-porcelain-bottom));
+  color: var(--cv-ink);
+  box-shadow: 2px 3px 7px hsl(var(--cv-shadow-color) / 0.55) inset, var(--cv-porcelain-shadow);
+}
+
+.widget.switch .actor.switchPressed .value {
+  color: var(--cv-ink);
+}
+
+.widget.switch .actor.switchUnpressed:hover {
+  border-color: var(--cv-hairline-strong);
+  background: linear-gradient(180deg, var(--cv-surface-hover), var(--cv-surface-raised));
+}
+
+/* mapping/styling colours tint the state bar, never the key fill */
+.widget.switch .actor.green::before {
+  background: var(--cv-accent-green);
+}
+
+.widget.switch .actor.blue::before {
+  background: var(--cv-accent-blue);
+}
+
+.widget.switch .actor.purple::before {
+  background: var(--cv-accent-purple);
+}
+
+.widget.switch .actor.red::before {
+  background: var(--cv-error);
+}
+
+.widget.switch .actor.grey::before {
+  background: var(--cv-text-muted);
+}
+
+/* ---- slider: inset tick rack, gradient fill and porcelain value box ---- */
+.widget .ui-slider {
+  position: relative;
+  width: 100%;
+  margin: 0.55em 0 0;
+  float: none;
+  text-align: left;
+}
+
+.widget .ui-slider.ui-slider-horizontal {
+  height: 1.05em;
+  border: 1px solid var(--cv-surface-border);
+  border-radius: var(--cv-radius-xs);
+  background-color: var(--cv-surface-sunken);
+  background-image: linear-gradient(90deg, var(--cv-hairline-strong) 1px, transparent 1px);
+  background-size: 10% 100%;
+  box-shadow: inset 0 2px 4px hsl(var(--cv-shadow-color) / 0.65);
+  overflow: visible;
+}
+
+.widget .ui-slider .ui-slider-range {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border: 0;
+  border-radius: var(--cv-radius-xs);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cv-accent) 10%, transparent), var(--cv-accent));
+  box-shadow: inset 0 1px 0 hsl(345 30% 95% / 0.22);
+}
+
+.widget .ui-slider-horizontal .ui-slider-range {
+  top: 0;
+  height: 100%;
+}
+
+.widget .ui-slider-horizontal .ui-slider-range-min {
+  left: 0;
+}
+
+.widget .ui-slider-horizontal .ui-slider-range-max {
+  right: 0;
+}
+
+.widget .ui-slider .ui-slider-handle {
+  position: absolute;
+  z-index: 2;
+  top: -0.32em;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 2.8em;
+  height: 1.7em;
+  padding: 0 0.5em;
+  border: 1px solid var(--cv-hairline-strong);
+  border-radius: var(--cv-radius-sm);
+  background: linear-gradient(180deg, var(--cv-porcelain-top), var(--cv-porcelain-bottom));
+  color: var(--cv-ink);
+  font-size: var(--cv-text-sm);
+  font-weight: 700;
+  line-height: 1;
+  cursor: grab;
+  box-shadow: 0 2px 6px hsl(var(--cv-shadow-color) / 0.7), var(--cv-porcelain-shadow);
+  transition: box-shadow var(--cv-motion-fast) var(--cv-ease-out);
+}
+
+.widget .ui-slider .ui-slider-handle:hover,
+.widget .ui-slider .ui-slider-handle:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 8px hsl(var(--cv-shadow-color) / 0.8), var(--cv-porcelain-shadow), inset 0 -2px 0 var(--cv-accent);
+}
+
+.widget .ui-slider .ui-slider-handle:active {
+  cursor: grabbing;
+}
+
+.widget .ui-slider.ui-slider-vertical {
+  width: 1.05em;
+  height: 100px;
+}
+
+.widget .ui-slider.ui-slider-vertical .ui-slider-handle {
+  top: auto;
+  bottom: auto;
+  left: -0.3em;
+  margin: 0;
+}
+
+/* ---- rgb ---- */
+.widget.rgb .actor .value:not(.ui-slider-range) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4em;
+  border: 1px solid var(--cv-surface-border);
+  border-radius: var(--cv-radius-xs);
+  font-size: var(--cv-text-md);
+  font-weight: 700;
+  color: var(--cv-text);
+  text-shadow: 0 1px 3px hsl(var(--cv-shadow-color) / 0.7);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+/* ---- multitrigger: rectangular segments with the same moving bar language ---- */
+.widget.multitrigger .actor_container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+}
+
+.widget.multitrigger .actor {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.55em 0.5em;
+  border: 1px solid var(--cv-text-border);
+  border-radius: var(--cv-radius-xs);
+  background: linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
+  cursor: pointer;
+  overflow: visible;
+  transition:
+    background var(--cv-motion-fast) var(--cv-ease-out),
+    color var(--cv-motion-fast) var(--cv-ease-out),
+    border-color var(--cv-motion-fast) var(--cv-ease-out);
+}
+
+.widget.multitrigger .actor::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 8%;
+  width: 30%;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--cv-hairline-strong);
+  pointer-events: none;
+  transition:
+    left var(--cv-motion-medium) var(--cv-ease-out),
+    background var(--cv-motion-fast) var(--cv-ease-out);
+}
+
+.widget.multitrigger .actor.switchPressed::before {
+  left: 62%;
+  background: var(--cv-accent);
+  box-shadow: 0 0 8px var(--cv-accent-glow);
+}
+
+.widget.multitrigger .actor .value {
+  font-size: var(--cv-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cv-text);
+}
+
+.widget.multitrigger .actor.switchPressed {
+  border-color: var(--cv-surface-border);
+  background: linear-gradient(180deg, var(--cv-porcelain-top), var(--cv-porcelain-bottom));
+  color: var(--cv-ink);
+  box-shadow: 2px 3px 7px hsl(var(--cv-shadow-color) / 0.5) inset, var(--cv-porcelain-shadow);
+}
+
+.widget.multitrigger .actor.switchPressed .value {
+  color: var(--cv-ink);
+  font-weight: 700;
+}
+
+/* ---- infotrigger ---- */
+.widget.infotrigger > .cv-float-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.widget.infotrigger .actor {
+  width: auto;
+}
+
+.widget.infotrigger .actor.downlabel,
+.widget.infotrigger .actor.uplabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4em;
+  min-height: 2.4em;
+  padding: 0.3em;
+  border: 1px solid var(--cv-text-border);
+  border-radius: var(--cv-radius-xs);
+  background: linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
+  cursor: pointer;
+}
+
+.widget.infotrigger .actor.downlabel .label,
+.widget.infotrigger .actor.uplabel .label {
+  padding: 0;
+  font-size: var(--cv-text-lg);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cv-text);
+}
+
+.widget.infotrigger .actor.switchInvisible {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.widget.infotrigger .actor.switchInvisible .value {
+  font-size: clamp(1.2em, 9cqi, 2.2em);
+}
+
+/* ---- image: full-bleed media with a coloured tag (inspiration motif) ---- */
+.widget.image {
+  padding: 0;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.widget.image > .actor {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.widget.image .actor img {
+  display: block;
+  max-width: 100%;
+}
+
+.widget.image > .label {
+  position: absolute;
+  left: var(--cv-space-2);
+  bottom: var(--cv-space-2);
+  z-index: 2;
+  max-width: calc(100% - 2 * var(--cv-space-2));
+  margin: 0;
+  padding: 0.18em 0.55em;
+  border: 1px solid var(--cv-surface-border);
+  border-radius: var(--cv-radius-xs);
+  background: var(--cv-accent);
+  color: var(--cv-ink);
+  box-shadow: 0 2px 6px hsl(var(--cv-shadow-color) / 0.6);
+}
+
+/* ---- diagram shell ---- */
+.widget.diagram > .actor {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+}
+
+.widget.diagram .diagram_inline {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+}
+
+.widget.diagram .diagram_preview {
+  width: 100%;
+  height: 100%;
+  min-height: 2em;
+}
+
+/* ---- line widget ---- */
+.widget.line,
+hr.widget {
+  display: block;
+  height: 1px;
+  min-height: 0;
+  margin: var(--cv-space-2) 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, var(--cv-accent), transparent);
+  opacity: 0.7;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* ---- media / web ---- */
+.widget.audio .actor audio,
+.widget.video .actor video {
+  width: 100%;
+}
+
+.widget.web .actor iframe {
+  width: 100%;
+  min-height: 6rem;
+  border: 0;
+}
+
+/* ---- controllerinput plugin ---- */
+body .widget.controllerinput .roundbarbackground.border {
+  display: none;
+}
+
+body .widget.controllerinput .roundbarbackground.color {
+  border: 3px solid color-mix(in srgb, var(--cv-accent) 45%, transparent);
+  border-bottom: none;
+}
+
+body .widget.controllerinput .roundbar {
+  border-color: var(--cv-accent);
+}
+
+body .widget.controllerinput .actor .value:not(.ui-slider-range) {
+  font-size: 200%;
+}
+
+body .widget.controllerinput .handler {
+  overflow: visible;
+  width: 0.5em;
+  height: 1.6em;
+  border: none;
+  background: var(--cv-porcelain-top);
+  box-shadow: var(--cv-porcelain-shadow);
+}
+
+body .widget.controllerinput .handler.shadow {
+  display: block;
+  width: calc(0.5em - 4px);
+  height: calc(1.6em - 4px);
+  margin-top: 5px;
+  margin-left: 4px;
+  background: var(--cv-surface-deep);
+  box-shadow: 0 0 7px 2px var(--cv-surface-deep);
+}
+
+body .widget.controllerinput .handlervalue {
+  margin-top: -1.5em;
+  font-size: 75%;
+}

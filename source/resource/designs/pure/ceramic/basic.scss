@@ -1,0 +1,20 @@
+/* Ceramic design for the CometVisu pure structure
+ * ------------------------------------------------
+ * Authored in modern SCSS (compiled by the qooxdoo Sass pipeline) and emitted
+ * as modern CSS. See .user/design_ceramic/DESIGN.md for the vision and the
+ * guardrails this design follows.
+ *
+ * NOTE: use relative `@import` (not `@use`) here. The qooxdoo compiler only
+ * scans `@import` statements for SCSS dependencies, so `@import` is required
+ * for `qx compile --watch` to notice changes in the partials.
+ */
+
+@import 'tokens';
+@import 'flavours';
+@import 'base';
+@import 'typography';
+@import 'layout';
+@import 'surfaces';
+@import 'widgets';
+@import 'navbar';
+@import 'preview';

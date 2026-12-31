@@ -1,0 +1,40 @@
+/* Ceramic flavours — a flavour rotates the muted accent hint (and therefore the
+ * ambient light, header strips and badges). The dark ceramic base stays warm
+ * neutral; no flavour turns the whole interface into a saturated block.
+ */
+
+@mixin flavour($hue, $saturation, $lightness) {
+  --cv-accent: hsl(#{$hue} #{$saturation} #{$lightness});
+  --cv-accent-bright: hsl(#{$hue} #{$saturation + 6%} #{$lightness + 12%});
+  --cv-accent-deep: hsl(#{$hue} #{$saturation - 4%} #{$lightness - 16%});
+  --cv-accent-soft: color-mix(in srgb, var(--cv-accent) 22%, transparent);
+  --cv-accent-glow: color-mix(in srgb, var(--cv-accent) 32%, transparent);
+}
+
+.flavour_black {
+  @include flavour(345, 6%, 56%);
+}
+
+.flavour_white {
+  @include flavour(345, 10%, 76%);
+}
+
+.flavour_antimony {
+  @include flavour(178, 32%, 50%);
+}
+
+.flavour_boron {
+  @include flavour(105, 32%, 48%);
+}
+
+.flavour_lithium {
+  @include flavour(345, 36%, 56%);
+}
+
+.flavour_potassium {
+  @include flavour(285, 32%, 58%);
+}
+
+.flavour_sodium {
+  @include flavour(42, 45%, 52%);
+}

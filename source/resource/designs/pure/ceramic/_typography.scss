@@ -1,0 +1,75 @@
+/* Ceramic typography — micro labels, calm values and container-query scaling. */
+
+.widget {
+  font-size: var(--cv-text-md);
+  line-height: 1.22;
+}
+
+.widget > .label {
+  float: none;
+  width: auto;
+  padding: 0;
+  text-align: left;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--cv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--cv-label-tracking);
+  text-transform: uppercase;
+  color: var(--cv-text-muted);
+  line-height: 1.25;
+}
+
+.widget > .label .icon {
+  font-size: 1.35em;
+  margin-inline-end: 0.25em;
+  vertical-align: middle;
+}
+
+.widget .actor {
+  float: none;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.widget .actor div {
+  float: none;
+  white-space: normal;
+}
+
+/* big tabular value; scales with the tile width (container query units) */
+.widget .actor .value:not(.ui-slider-range) {
+  max-width: 100%;
+  font-size: var(--cv-value-size);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cv-text);
+}
+
+.center,
+.center > .label {
+  text-align: center;
+}
+
+.left,
+.left > .label {
+  text-align: left;
+}
+
+.right,
+.right > .label {
+  text-align: right;
+}
+
+.widget.center .actor {
+  text-align: center;
+}
+
+.widget.right .actor {
+  text-align: right;
+}

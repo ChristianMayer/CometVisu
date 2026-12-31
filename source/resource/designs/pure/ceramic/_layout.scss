@@ -1,0 +1,128 @@
+/* Ceramic layout — a real CSS Grid tile layout for the pure structure.
+ *
+ * The pure layout engine still writes inline percentages onto
+ * `.widget_container` (cv.ui.structure.pure.layout.Manager.applyColumnWidths).
+ * Ceramic neutralises those inline widths and maps the existing semantic
+ * `data-colspan`, `data-colspan-m`, `data-colspan-s` and `data-rowspan`
+ * attributes onto grid spans. Breakpoints mirror cv.Config.maxScreenWidthColspanS/M
+ * (599px / 839px) and are evaluated against the page's own inline size via a
+ * named container query, so navbars are accounted for just like the JS layout.
+ */
+
+:where(.clearfix) {
+  display: flow-root;
+}
+
+.page {
+  float: none;
+  overflow: auto;
+  position: relative;
+  z-index: var(--cv-z-page);
+}
+
+.page > .clearfix:not(.navbar) {
+  display: grid;
+  grid-template-columns: repeat(var(--cv-columns, 12), minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--cv-gap);
+  align-content: start;
+  align-items: stretch;
+  padding: var(--cv-page-padding);
+  position: relative;
+  height: auto;
+  min-height: 100%;
+  container-type: inline-size;
+  container-name: cv-page;
+}
+
+/* 2D pages rely on absolute positioning from the JS layout — keep them untouched */
+.page.type_2d > .clearfix:not(.navbar) {
+  display: block;
+  padding: 0;
+  container-type: normal;
+}
+
+.page > .clearfix > h1 {
+  grid-column: 1 / -1;
+  display: none;
+}
+
+/* every tile is a size container so widget internals can use container queries */
+.widget_container {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container,
+.group-body > .widget_container {
+  float: none;
+  width: auto !important;
+  min-width: 0;
+}
+
+/* groups nest another grid: the column count is the group's active colspan */
+.group-body {
+  display: grid;
+  grid-template-columns: repeat(var(--cv-group-columns, var(--cv-columns, 12)), minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--cv-gap);
+  align-content: start;
+  align-items: stretch;
+  position: relative;
+}
+
+.group-body > h2,
+.group-body > .group-header {
+  grid-column: 1 / -1;
+}
+
+@mixin span-rules($suffix) {
+  @for $i from 1 through 12 {
+    .page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container[data-colspan#{$suffix}='#{$i}'],
+    .group-body > .widget_container[data-colspan#{$suffix}='#{$i}'] {
+      grid-column: span #{$i};
+    }
+  }
+}
+
+@mixin group-column-rules($suffix) {
+  @for $i from 1 through 12 {
+    .widget_container[data-colspan#{$suffix}='#{$i}'] > .widget > .group-body {
+      --cv-group-columns: #{$i};
+    }
+  }
+}
+
+@include span-rules('');
+@include group-column-rules('');
+
+@for $i from 1 through 12 {
+  .page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container[data-rowspan='#{$i}'],
+  .group-body > .widget_container[data-rowspan='#{$i}'] {
+    grid-row: span #{$i};
+  }
+}
+
+@container cv-page (max-width: 839px) {
+  @include span-rules('-m');
+  @include group-column-rules('-m');
+}
+
+@container cv-page (max-width: 599px) {
+  @include span-rules('-s');
+  @include group-column-rules('-s');
+}
+
+/* break widget: span the whole row and take no visual space */
+.break_container {
+  grid-column: 1 / -1;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.break_container br {
+  display: none;
+}
