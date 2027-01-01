@@ -11,13 +11,10 @@
   padding: 0;
   text-align: left;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--cv-text-xs);
-  font-weight: 700;
-  letter-spacing: var(--cv-label-tracking);
-  text-transform: uppercase;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: max(0.875rem, 0.92em);
+  font-weight: 400;
   color: var(--cv-text-muted);
   line-height: 1.25;
 }
@@ -41,7 +38,7 @@
 }
 
 /* big tabular value; scales with the tile width (container query units) */
-.widget .actor .value:not(.ui-slider-range) {
+.widget .actor :where(div).value:not(.ui-slider-range) {
   max-width: 100%;
   font-size: var(--cv-value-size);
   font-weight: 300;

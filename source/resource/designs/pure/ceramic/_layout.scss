@@ -35,6 +35,14 @@
   container-name: cv-page;
 }
 
+/* The stage frames the sheet. Where a vertical span reserves an empty grid
+ * position, the same material continues underneath the instrument. */
+.page:not(.type_2d) > .clearfix:not(.navbar) {
+  min-height: 0;
+  background: var(--cv-surface-deep);
+  background-clip: content-box;
+}
+
 /* 2D pages rely on absolute positioning from the JS layout — keep them untouched */
 .page.type_2d > .clearfix:not(.navbar) {
   display: block;
@@ -56,6 +64,7 @@
 
 .page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container,
 .group-body > .widget_container {
+  --cv-span: 1;
   float: none;
   width: auto !important;
   min-width: 0;
@@ -81,7 +90,8 @@
   @for $i from 1 through 12 {
     .page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container[data-colspan#{$suffix}='#{$i}'],
     .group-body > .widget_container[data-colspan#{$suffix}='#{$i}'] {
-      grid-column: span #{$i};
+      --cv-span: #{$i};
+      grid-column: span min(#{$i}, var(--cv-group-columns, var(--cv-columns)));
     }
   }
 }
@@ -112,6 +122,42 @@
 @container cv-page (max-width: 599px) {
   @include span-rules('-s');
   @include group-column-rules('-s');
+}
+
+/* A row without vertical spans can distribute its remainder among its own
+ * cells. Subtract the joints before wrapping so a complete row fits exactly.
+ * Rowspans keep the grid above and Pure 2D pages keep their coordinates. */
+.page:not(.type_2d) > .clearfix:not(.navbar):not(:has(> [data-rowspan])),
+.page:not(.type_2d) .group:not(.custom_comparison) > .group-body:not(:has(> [data-rowspan])) {
+  display: flex;
+  flex-wrap: wrap;
+
+  > .widget_container {
+    --cv-row-columns: var(--cv-group-columns, var(--cv-columns));
+    flex: 1 1 calc((100% + var(--cv-seam)) / var(--cv-row-columns)
+      * min(var(--cv-span, 1), var(--cv-row-columns)) - var(--cv-seam));
+  }
+
+  > :is(.group-header, .break_container) {
+    flex: 0 0 100%;
+  }
+}
+
+.page:not(.type_2d) > .clearfix:not(.navbar) > .widget_container,
+.page:not(.type_2d) .group-body > .widget_container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Pure leaves the original navbar slot behind after moving its contents. */
+.page:not(.type_2d) > .clearfix > .widget_container[data-type='navbar']:empty {
+  display: none;
+}
+
+/* In a pair of rooms, each band ends on the same joint. */
+.page:not(.type_2d) .group > .group-body {
+  flex: 1;
+  align-content: stretch;
 }
 
 /* break widget: span the whole row and take no visual space */

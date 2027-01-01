@@ -1,8 +1,4 @@
-/* Ceramic surfaces — flat, crisp ceramic tiles like the original design, with
- * inspiration-driven boundary breaks: a coloured header strip that sits over a
- * group's edge, a thin accent edge on active tiles and a pulsing state pip.
- * There are deliberately NO hover movements or sweeps.
- */
+/* Ceramic surfaces, shared seams, room headings and optimistic command feedback. */
 
 .widget {
   position: relative;
@@ -13,13 +9,13 @@
   margin: 0;
   padding: var(--cv-tile-padding);
   min-height: var(--cv-tile-min-height);
-  border: 1px solid var(--cv-hairline);
-  border-radius: var(--cv-radius-sm);
+  border: 0;
+  border-radius: 0;
   background-color: var(--cv-surface);
   background-image:
     linear-gradient(180deg, hsl(345 30% 95% / 0.06), transparent 34%),
     linear-gradient(180deg, var(--cv-surface-raised), var(--cv-surface));
-  box-shadow: inset 0 1px 0 hsl(345 30% 95% / 0.05), var(--cv-shadow-sm);
+  box-shadow: none;
   color: var(--cv-text);
   overflow: visible;
   isolation: isolate;
@@ -29,25 +25,17 @@
     box-shadow var(--cv-motion-fast) var(--cv-ease-out);
 }
 
-/* active tile: thin accent edge on top + slightly raised border (no movement) */
-.widget:has(.switchPressed) {
-  border-color: color-mix(in srgb, var(--cv-accent) 45%, var(--cv-hairline-strong));
-  box-shadow:
-    inset 0 2px 0 var(--cv-accent),
-    inset 0 3px 0 hsl(345 30% 95% / 0.05),
-    var(--cv-shadow-md);
-}
-
 /* optimistic state language (MOptimisticState) */
 .widget_container[data-pending='true'] > .widget {
-  border-color: color-mix(in srgb, var(--cv-accent) 45%, var(--cv-hairline-strong));
+  outline: 1px solid var(--cv-accent);
+  outline-offset: -1px;
 }
 
 .widget_container[data-pending='true']::after {
   content: '';
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: 0;
+  right: 0;
   z-index: var(--cv-z-overhang);
   width: 7px;
   height: 7px;
@@ -78,49 +66,29 @@
   gap: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--cv-radius-lg);
-  border-left: 1px solid var(--cv-text-border);
-  border-top: 1px solid var(--cv-text-border);
-  border-right: 1px solid var(--cv-surface-border);
-  border-bottom: 1px solid var(--cv-surface-border);
-  background-color: var(--cv-surface-deep);
-  background-image:
-    linear-gradient(180deg, hsl(345 30% 95% / 0.05), transparent 30%),
-    linear-gradient(180deg, hsl(345 12% 20%), hsl(345 12% 14%));
-  box-shadow: inset 0 1px 0 hsl(345 30% 95% / 0.04), var(--cv-shadow-lg);
+  background: var(--cv-surface-deep);
+  box-shadow: none;
 }
 
 .widget.group > .group-body {
-  padding: var(--cv-group-padding);
+  padding: 0;
+  gap: var(--cv-seam);
 }
 
-/* group title: full-width coloured header strip that sits on the panel's top
- * edge and bleeds 2px beyond it — inspired by the reference panels */
+/* The seam belongs to the panel. Keep its child surfaces quiet enough to read as a set. */
+.group-body > .widget_container:not([data-error='true']) > .widget:not(.group) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .widget.group .group-header {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  position: relative;
-  z-index: 2;
-  margin: calc(-1 * var(--cv-group-padding) - 1px) calc(-1 * var(--cv-group-padding) - 1px) var(--cv-space-2);
-  padding: 0.32em 0.75em 0.32em 0.85em;
-  font-size: var(--cv-text-xs);
-  font-weight: 700;
-  letter-spacing: var(--cv-label-tracking);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0.42em var(--cv-tile-padding) 0.38em;
+  font-size: clamp(1.125rem, 2.8cqi, 1.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
   color: var(--cv-text);
-  border-radius: var(--cv-radius-lg) var(--cv-radius-lg) 0 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--cv-accent) 55%, var(--cv-surface-border));
-  background:
-    linear-gradient(180deg, hsl(345 30% 95% / 0.08), transparent 55%),
-    color-mix(in srgb, var(--cv-accent) 26%, hsl(345 12% 20%));
-  box-shadow: inset 3px 0 0 var(--cv-accent), 0 2px 4px hsl(var(--cv-shadow-color) / 0.4);
-}
-
-.widget.group > .group-body:not(:has(> .group-header)) {
-  padding-top: var(--cv-group-padding);
+  background: color-mix(in srgb, var(--cv-accent) 24%, var(--cv-surface-sunken));
+  box-shadow: inset 3px 0 var(--cv-accent);
 }
