@@ -5,6 +5,7 @@
 <pages xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../visu_config.xsd"
        lib_version="10" design="ceramic" scroll_speed="0">
   <meta>
+    <plugins><plugin name="controllerinput"/></plugins>
     <files><file type="js">resource/demo/media/ceramic-flat.js</file></files>
     <mappings>
       <mapping name="Licht">
@@ -201,6 +202,29 @@
           <layout colspan="6" colspan-m="6" colspan-s="12"/>
           <label>Lautstärke</label>
           <address transform="DPT:5.001">12/7/32</address>
+        </slide>
+      </group>
+      <group name="Heizkreis Bad" flavour="antimony">
+        <layout colspan="12"/>
+        <controllerinput min="10" max="30" step="0.5" format="%.1f °C"
+                         colorActual="#57C1AE" colorSetpoint="#E4C16C" colorControl="#A495D4">
+          <layout colspan="6" colspan-m="6" colspan-s="12"/>
+          <label>Sollwert Bad</label>
+          <address transform="DPT:9" variant="actual" mode="read">12/7/9</address>
+          <address transform="DPT:9" variant="setpoint" mode="readwrite">12/7/99</address>
+          <influx authentication="influx" variant="actual" measurement="timeseries_db/KNX_LINE27"
+                  field="Val" consolidationFunction="MEDIAN" label="Ist">
+            <tag key="GA" operator="=" value="12/7/9"/>
+          </influx>
+          <influx authentication="influx" variant="setpoint" measurement="timeseries_db/KNX_LINE27"
+                  field="Val" consolidationFunction="MEDIAN" label="Soll" steps="true">
+            <tag key="GA" operator="=" value="12/7/99"/>
+          </influx>
+        </controllerinput>
+        <slide min="10" max="30" step="0.5" format="%.1f °C">
+          <layout colspan="6" colspan-m="6" colspan-s="12"/>
+          <label>Gemessene Temperatur (Demo)</label>
+          <address transform="DPT:9">12/7/9</address>
         </slide>
       </group>
       <group name="Raumklima" flavour="antimony">

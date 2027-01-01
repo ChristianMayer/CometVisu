@@ -1,44 +1,34 @@
 .controllerinput .actor {
-  position: relative;
-  min-width: 8em;
-  min-height: 4em;
-  margin-top: 2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
 }
 
-.controllerinput .actor div {
+.controllerinput .controllerinput-gauge {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 16rem);
+  min-width: 0;
+  aspect-ratio: 2;
+  flex: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.controllerinput .controllerinput-gauge > div,
+.controllerinput .roundbarbox > div,
+.controllerinput .roundbarclip > .roundbar,
+.controllerinput .handler > .handlervalue {
   float: none;
   position: absolute;
   box-sizing: border-box;
   white-space: nowrap;
-}
-
-.controllerinput .handler {
-  width: 2em;
-  height: 2em;
-  border: 1px solid white;
-  box-sizing: border-box;
-  margin-top: 0px;
-  /* 2nd value of transform-origin must be inverted vertical margin! */
-  transform-origin: 0px -0px;
-  transition: transform 0.5s;
-  overflow: hidden;
-  background-color: black;
-  z-index: 1;
-}
-.controllerinput .handler.shadow {
-  display: none;
-  margin-top: 5px;
-  margin-left: 5px;
-  background: black;
-  -webkit-filter: blur(5px);
-  filter: blur(5px);
-}
-
-.controllerinput .handlervalue {
-  margin-left: calc(50% - 10em); /* assume the value will fit in 20em */
-  width: 20em;
-  text-align: center;
-  transition: transform 0.5s;
 }
 
 .controllerinput .roundbarbox {
@@ -75,38 +65,22 @@
 }
 .controllerinput .roundbar {
   width: 100%;
-  /* CSS trick to force 2:1 aspect ratio to parent: */ 
-  /*
-  padding-bottom: 50%;
-  margin: -1px;
-  padding: 1px;
-  */
   border: 4px solid #fff;
   border-bottom: none;
   border-radius: 1000em;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  /*
-  -webkit-clip-path: polygon(50% 100%, -10% 100%, -10% -10%, 0% 100%);
-  transition: -webkit-clip-path 0.5s;
-  */
   transform: rotate(180deg);
   transform-origin: 50% 100%;
   transition: transform 0.5s;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  width: 100%;
-  height: 100%;
   height: calc(100% + 3px);
 }
 
 .controllerinput .value {
   width: 100%;
   text-align: center;
-  padding-top: 50%;
-  padding-top: calc(50% - 1em );
+  padding-top: calc(50% - 1em);
 }
-
 
 .controllerinput .smallvalue {
   padding-top: calc(50% + 0.1em);
@@ -121,8 +95,48 @@
   right: 0;
 }
 
-.controllerinput .sparkline {
-  height: 2em;
+.controllerinput .sparkline.diagram {
+  position: relative;
   width: 100%;
-  margin-top: calc(50% + 1.75em);
+  height: 4rem;
+  min-height: 4rem;
+  margin: 0;
+}
+
+.controllerinput .handler {
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  width: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  transform-origin: bottom center;
+  transform: rotate(var(--controllerinput-angle, 0deg));
+  pointer-events: none;
+}
+
+.controllerinput .handlervalue {
+  inset: auto auto 100% 0;
+  margin: 0;
+  width: max-content;
+  transform: translateX(-50%) rotate(calc(-1 * var(--controllerinput-angle, 0deg)));
+}
+
+.controllerinput .controllerinput-setpoint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.controllerinput:has(.controllerinput-setpoint:focus-visible) .controllerinput-gauge {
+  outline: 2px solid var(--cv-accent, #000);
+  outline-offset: 4px;
 }

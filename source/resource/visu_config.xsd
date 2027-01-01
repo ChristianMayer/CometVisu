@@ -842,6 +842,7 @@
     <xsd:choice>
       <xsd:element name="calendarlist" type="calendarlist" />
       <xsd:element name="clock" type="clock" />
+      <xsd:element name="controllerinput" type="controllerinput" />
       <xsd:element name="diagram" type="diagram" />
       <xsd:element name="diagram_info" type="diagram_info" />
       <xsd:element name="diagram2" type="diagram2" />
@@ -2590,6 +2591,37 @@
     </xsd:attribute>
   </xsd:complexType>
 
+  <xsd:complexType name="controllerinput">
+    <xsd:sequence>
+      <xsd:element name="layout" type="layout" minOccurs="0"/>
+      <xsd:element name="label" type="label" minOccurs="0"/>
+      <xsd:element name="axis" type="axis" minOccurs="0" maxOccurs="unbounded"/>
+      <xsd:element name="address" type="address" minOccurs="1" maxOccurs="3"/>
+      <xsd:element name="rrd" type="rrd" minOccurs="0" maxOccurs="unbounded"/>
+      <xsd:element name="iobroker" type="iobroker" minOccurs="0" maxOccurs="unbounded"/>
+      <xsd:element name="influx" type="influx" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute ref="min"/>
+    <xsd:attribute ref="max"/>
+    <xsd:attribute ref="step"/>
+    <xsd:attribute ref="format"/>
+    <xsd:attribute ref="flavour"/>
+    <xsd:attribute ref="bind_click_to_widget"/>
+    <xsd:attribute name="colorActual" type="xsd:string"/>
+    <xsd:attribute name="colorSetpoint" type="xsd:string"/>
+    <xsd:attribute name="colorControl" type="xsd:string"/>
+    <xsd:attribute ref="series" use="optional"/>
+    <xsd:attribute ref="seriesStart" use="optional"/>
+    <xsd:attribute ref="seriesEnd" use="optional"/>
+    <xsd:attribute ref="seriesResolution" use="optional"/>
+    <xsd:attribute name="period" type="xsd:string" use="optional"/>
+    <xsd:attribute name="refresh" type="xsd:integer" use="optional"/>
+    <xsd:attribute name="gridcolor" type="xsd:string" use="optional"/>
+    <xsd:attribute ref="timeformat" use="optional"/>
+    <xsd:attribute ref="timeformatTooltip" use="optional"/>
+    <xsd:attribute name="tooltip" type="xsd:boolean" use="optional"/>
+  </xsd:complexType>
+
   <xsd:complexType name="diagram">
     <xsd:sequence>
       <xsd:element name="layout" type="layout" minOccurs="0" maxOccurs="1"/>
@@ -3486,6 +3518,7 @@
     </xsd:annotation>
     <xsd:simpleContent>
       <xsd:extension base="xsd:string">
+        <xsd:attribute ref="variant"/>
         <xsd:attribute name="backend" type="xsd:string" use="optional">
           <xsd:annotation>
             <xsd:documentation xml:lang="en">Name of the backend connection the history is read from. Defaults to the default backend connection.</xsd:documentation>
@@ -3556,6 +3589,7 @@
   <xsd:complexType name="rrd">
     <xsd:simpleContent>
       <xsd:extension base="xsd:string">
+        <xsd:attribute ref="variant"/>
         <xsd:attribute name="yaxis" type="xsd:string" >
           <xsd:annotation>
             <xsd:documentation xml:lang="en">Assigns the rrd-data to a y-axis</xsd:documentation>
@@ -3667,6 +3701,7 @@
       <xsd:element name="and" type="tagAndOrInflux" />
       <xsd:element name="or" type="tagAndOrInflux" />
     </xsd:choice>
+    <xsd:attribute ref="variant"/>
     <xsd:attribute name="measurement" type="xsd:string" >
       <xsd:annotation>
         <xsd:documentation xml:lang="en">Selection of the database and measurement (example: timeseries_db/KNX_LINE1)</xsd:documentation>

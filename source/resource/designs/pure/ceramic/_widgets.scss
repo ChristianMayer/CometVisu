@@ -680,45 +680,68 @@ hr.widget {
 }
 
 /* ---- controllerinput plugin ---- */
-body .widget.controllerinput .roundbarbackground.border {
+.widget.controllerinput .controllerinput-gauge {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.widget.controllerinput .roundbarbackground.border {
   display: none;
 }
 
-body .widget.controllerinput .roundbarbackground.color {
-  border: 3px solid color-mix(in srgb, var(--cv-accent) 45%, transparent);
+.widget.controllerinput .roundbarbackground.color {
+  border: 3px solid var(--cv-hairline-strong);
   border-bottom: none;
 }
 
-body .widget.controllerinput .roundbar {
+.widget.controllerinput .roundbar {
   border-color: var(--cv-accent);
 }
 
-body .widget.controllerinput .actor .value:not(.ui-slider-range) {
-  font-size: 200%;
+.widget.controllerinput .actor .value:not(.ui-slider-range) {
+  color: var(--cv-text);
+  font-size: clamp(1.25rem, 5cqi, 1.8rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
-body .widget.controllerinput .handler {
-  overflow: visible;
-  width: 0.5em;
-  height: 1.6em;
-  border: none;
-  background: var(--cv-porcelain-top);
-  box-shadow: var(--cv-porcelain-shadow);
+.widget.controllerinput .smallvalue {
+  color: var(--cv-text-muted);
+  font-size: var(--cv-text-xs);
 }
 
-body .widget.controllerinput .handler.shadow {
-  display: block;
-  width: calc(0.5em - 4px);
-  height: calc(1.6em - 4px);
-  margin-top: 5px;
-  margin-left: 4px;
-  background: var(--cv-surface-deep);
-  box-shadow: 0 0 7px 2px var(--cv-surface-deep);
+.widget.controllerinput .handler::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 4px;
+  height: 10px;
+  background: var(--cv-accent-bright);
+  box-shadow: 0 0 0 2px var(--cv-surface);
 }
 
-body .widget.controllerinput .handlervalue {
-  margin-top: -1.5em;
-  font-size: 75%;
+.widget.controllerinput .handlervalue {
+  margin-bottom: var(--cv-space-1);
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--cv-hairline-strong);
+  border-radius: var(--cv-radius-xs);
+  background: var(--cv-surface-raised);
+  color: var(--cv-text);
+  font-size: var(--cv-text-sm);
+  box-shadow: var(--cv-shadow-sm);
+}
+
+.widget.controllerinput .sparkline.diagram {
+  border-top: 1px solid var(--cv-hairline);
+  background: var(--chart-background);
+}
+
+.widget.controllerinput:has(.controllerinput-setpoint:focus-visible) .controllerinput-gauge {
+  outline: 2px solid var(--cv-accent);
+  outline-offset: 4px;
 }
 
 /* Only a named, flat row of comparison switches borrows its shared heading.

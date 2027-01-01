@@ -71,6 +71,28 @@ describe('Ceramic design', function () {
 
     expect(new Set([...xml.querySelectorAll('group[flavour]')].map(e => e.getAttribute('flavour'))).size)
       .toBeGreaterThanOrEqual(3);
+    const controller = xml.querySelector('group > controllerinput');
+
+    expect(xml.querySelector('plugins > plugin[name="controllerinput"]')).not.toBeNull();
+    expect(controller).not.toBeNull();
+    if (controller) {
+      const address = controller.querySelector('address[variant="setpoint"]').textContent;
+      const history = [...controller.querySelectorAll('influx')].map(series => [
+        series.getAttribute('variant'),
+        series.getAttribute('measurement'),
+        series.getAttribute('field'),
+        series.querySelector('tag')?.getAttribute('value')
+      ]);
+
+      expect(history).toEqual([
+        ['actual', 'timeseries_db/KNX_LINE1', 'Val', '12/7/36'],
+        ['setpoint', 'timeseries_db/KNX_LINE1', 'Val', '12/7/35']
+      ]);
+
+      expect(controller.querySelectorAll('rrd, iobroker').length).toBe(0);
+      expect([...xml.querySelectorAll('group > infotrigger > address')].some(slide => slide.textContent === address))
+        .toBeTrue();
+    }
     const tabletSpan = selector => Number(xml.querySelector(selector).getAttribute('colspan-m'));
 
     expect(tabletSpan('group[class="temperature-scale"] > layout') +
