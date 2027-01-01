@@ -286,12 +286,14 @@ qx.Class.define('cv.Config', {
         'discreet_sand',
         'discreet_slim',
         'metal',
+        'ocean',
+        'alpine',
         'pitchblack',
         // broken: 'planet',
         'pure'
       ],
 
-      tile: ['tile']
+      tile: ['tile', 'ocean', 'alpine']
     },
 
     /**
@@ -439,7 +441,7 @@ qx.Class.define('cv.Config', {
      * the pure and the tile structure.
      *
      * @param design {String?} name of the design, defaults to the current one
-     * @return {String} e.g. "designs/pure/metal"
+     * @return {String} e.g. "designs/pure/alpine"
      */
     getDesignPath(design) {
       design = design || this.getDesign();
