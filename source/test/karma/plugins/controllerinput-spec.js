@@ -27,7 +27,7 @@ describe('testing the controllerinput plugin', function () {
     qx.io.PartLoader.require(
       ['plugin-controllerinput'],
       function () {
-        cv.util.ScriptLoader.getInstance().addListenerOnce('finished', done);
+        cv.util.ScriptLoader.getInstance().addListenerOnce('finished', () => done());
         qx.event.Timer.once(
           function () {
             cv.util.ScriptLoader.getInstance().setAllQueued(true);
@@ -105,7 +105,7 @@ describe('testing the controllerinput plugin', function () {
     </controllerinput>`);
 
     expect(widget.getContent().ts.map(series => series.tsType)).toEqual(['rrd', 'influx', 'iobroker']);
-    expect(widget.getSeriesSettings(null, false)).toEqual({ start: 'end-3day', end: 'now', res: 60 });
+    expect(widget.getSeriesSettings({}, false)).toEqual({ start: 'end-3day', end: 'now', res: 60 });
     expect(widget._getInnerDomString()).toContain('class="sparkline diagram"');
   });
 

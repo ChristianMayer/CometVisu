@@ -28,7 +28,7 @@
       <pagejump target="Wohnung"><label><icon name="control_building_empty"/>Wohnung</label></pagejump>
       <pagejump target="Bad">
         <label><icon name="scene_bath"/>Bad</label>
-        <widgetinfo><info format="%.1f °C"><address transform="DPT:9">12/7/35</address></info></widgetinfo>
+        <widgetinfo><info format="%.1f °C"><address transform="DPT:9">12/7/99</address></info></widgetinfo>
       </pagejump>
     </navbar>
     <group name="Solltemperaturen" class="temperature-scale" flavour="antimony">
@@ -46,7 +46,7 @@
       <info format="%.1f °C">
         <layout colspan="2" colspan-m="2" colspan-s="4"/>
         <label>Bad</label>
-        <address transform="DPT:9" mode="read">12/7/35</address>
+        <address transform="DPT:9" mode="read">12/7/99</address>
       </info>
     </group>
     <group name="Fenster und Balkontür" class="comparison">
@@ -238,7 +238,7 @@
                      infoposition="middle" change="absolute" format="%.1f °C">
           <layout colspan="4" colspan-m="4" colspan-s="6"/>
           <label>Solltemperatur</label>
-          <address transform="DPT:9">12/7/35</address>
+          <address transform="DPT:9">12/7/99</address>
         </infotrigger>
         <multitrigger showstatus="true" elementsPerLine="0">
           <layout colspan="5" colspan-m="5" colspan-s="12"/>
